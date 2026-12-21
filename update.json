@@ -1,1 +1,1 @@
-{"version": "3.1.1", "url": "https://pikdriver.github.io", "notes": "Poprawki BIOS: ASUS po nazwie modelu ze spacjami, lepsze linki zapasowe MSI, Gigabyte, Lenovo i Acer. Nowe logo i przycisk wsparcia."}
+{"version": "3.1.2", "url": "https://pikdriver.github.io", "notes": "Poprawki BIOS: program rozpoznaje markę płyty po nazwie modelu, Dell i HP znajdują BIOS po słowach modelu, Acer nie zawiesza wyszukiwania. Lepsze linki zapasowe do producentów."}
