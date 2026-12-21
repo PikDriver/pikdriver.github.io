@@ -77,6 +77,7 @@
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
   .btn-ghost:hover{border-color:var(--green);color:var(--green)}
   .nav .btn{min-height:42px;padding:9px 18px;font-size:15px}
+  .support-mobile{display:none;color:var(--green);font-weight:700;text-decoration:none;font-size:15px;padding:9px 6px;white-space:nowrap}
 
   /* ---------- hero ---------- */
   .hero{
@@ -366,7 +367,8 @@
     body{font-size:16px}
     section{padding:56px 0}
     .nav-links{display:none}
-    .nav .btn{margin-left:auto}
+    .support-mobile{display:inline-flex;margin-left:auto}
+    .nav .btn{margin-left:0}
     .src-grid,.repair-grid,.compare{grid-template-columns:1fr}
     .brand-grid{grid-template-columns:repeat(2,1fr)}
     .app-body{grid-template-columns:1fr}
@@ -405,6 +407,7 @@
       <a href="#faq">Pytania</a>
       <a href="https://ko-fi.com/pikdriver" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">☕ Wsparcie</a>
     </nav>
+    <a class="support-mobile" href="https://ko-fi.com/pikdriver" target="_blank" rel="noopener">☕ Wsparcie</a>
     <a class="btn btn-green" href="https://github.com/PikDriver/pikdriver.github.io/releases/latest/download/PikDriver-Setup-v3.1.0.exe">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg>
       Pobierz za darmo
