@@ -1,1 +1,1 @@
-{"version": "3.1.2", "url": "https://pikdriver.github.io", "notes": "Poprawki BIOS: program rozpoznaje markę płyty po nazwie modelu, Dell i HP znajdują BIOS po słowach modelu, Acer nie zawiesza wyszukiwania. Lepsze linki zapasowe do producentów."}
+{"version": "3.1.3", "url": "https://pikdriver.github.io", "notes": "Poprawka BIOS Dell i HP (brakująca stała CREATE_NO_WINDOW), wyszukiwanie BIOS tylko dla rozpoznanej marki."}
