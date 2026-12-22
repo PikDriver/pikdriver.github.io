@@ -109,7 +109,31 @@
       GOATCOUNTER_CODE — MIEJSCE DO UZUPEŁNIENIA
       Po założeniu konta na https://www.goatcounter.com wpisz poniżej
       nazwę swojego konta (np. "pikdriver"), a kod statystyk trzeba
-      dodatkowo wkleić do index.html strony głównej, tuż przed </body>:
+      dodatkowo wkleić do index.html strony głównej, tuż przed 
+<div id="gate" style="position:fixed;inset:0;background:#0b1220;display:flex;align-items:center;justify-content:center;z-index:99">
+<div style="background:#121c2e;border:1px solid #1f3a2a;border-radius:14px;padding:28px;max-width:340px;width:90%;text-align:center;font-family:system-ui,sans-serif;color:#e8f0e8">
+<div style="font-weight:800;font-size:18px;margin-bottom:6px">Panel administratora</div>
+<div style="color:#9fb3a5;font-size:13px;margin-bottom:16px">Wpisz hasło, aby zobaczyć statystyki.</div>
+<input id="gate-pw" type="password" placeholder="Hasło" style="width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #1f3a2a;background:#0b1220;color:#e8f0e8;margin-bottom:10px">
+<button id="gate-btn" style="width:100%;padding:12px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer">Zaloguj</button>
+<div id="gate-err" style="color:#f87171;font-size:13px;margin-top:10px;display:none">Błędne hasło.</div>
+</div></div>
+<script>
+(function(){
+ var HASH="22cd0ec1acf5151d8f3254f8ffbd7172f18666d8e875adaaf53e32e46f3417c3";
+ function unlock(){document.getElementById("gate").style.display="none";sessionStorage.setItem("pikadmin","1");}
+ if(sessionStorage.getItem("pikadmin")==="1"){unlock();return;}
+ async function check(){
+  var v=document.getElementById("gate-pw").value;
+  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
+  var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(hex===HASH)unlock();else document.getElementById("gate-err").style.display="block";
+ }
+ document.getElementById("gate-btn").addEventListener("click",check);
+ document.getElementById("gate-pw").addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+})();
+</script>
+</body>:
       <script data-goatcounter="https://TWOJE-KONTO.goatcounter.com/count"
               async src="//gc.zgo.at/count.js"></script>
       ============================================================
@@ -208,6 +232,30 @@
   }
   document.getElementById("refreshBtn").addEventListener("click", load);
   load();
+})();
+</script>
+
+<div id="gate" style="position:fixed;inset:0;background:#0b1220;display:flex;align-items:center;justify-content:center;z-index:99">
+<div style="background:#121c2e;border:1px solid #1f3a2a;border-radius:14px;padding:28px;max-width:340px;width:90%;text-align:center;font-family:system-ui,sans-serif;color:#e8f0e8">
+<div style="font-weight:800;font-size:18px;margin-bottom:6px">Panel administratora</div>
+<div style="color:#9fb3a5;font-size:13px;margin-bottom:16px">Wpisz hasło, aby zobaczyć statystyki.</div>
+<input id="gate-pw" type="password" placeholder="Hasło" style="width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #1f3a2a;background:#0b1220;color:#e8f0e8;margin-bottom:10px">
+<button id="gate-btn" style="width:100%;padding:12px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer">Zaloguj</button>
+<div id="gate-err" style="color:#f87171;font-size:13px;margin-top:10px;display:none">Błędne hasło.</div>
+</div></div>
+<script>
+(function(){
+ var HASH="22cd0ec1acf5151d8f3254f8ffbd7172f18666d8e875adaaf53e32e46f3417c3";
+ function unlock(){document.getElementById("gate").style.display="none";sessionStorage.setItem("pikadmin","1");}
+ if(sessionStorage.getItem("pikadmin")==="1"){unlock();return;}
+ async function check(){
+  var v=document.getElementById("gate-pw").value;
+  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
+  var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(hex===HASH)unlock();else document.getElementById("gate-err").style.display="block";
+ }
+ document.getElementById("gate-btn").addEventListener("click",check);
+ document.getElementById("gate-pw").addEventListener("keydown",function(e){if(e.key==="Enter")check();});
 })();
 </script>
 </body>
