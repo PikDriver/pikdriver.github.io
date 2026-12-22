@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>PikDriver — Panel administratora</title>
+<link rel="icon" href="logo.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b1220; color: #e8f0e8; min-height: 100vh; padding: 20px 16px 40px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+  header img.logo { width: 54px; height: 54px; border-radius: 50%; box-shadow: 0 0 18px rgba(34,197,94,.45); }
+  header h1 { font-size: 22px; font-weight: 800; }
+  header .sub { color: #9fb3a5; font-size: 13px; margin-top: 2px; }
+  header .spacer { flex: 1; }
+  .btn { display: inline-block; text-decoration: none; cursor: pointer; background: #16a34a; color: #04150a; font-weight: 700; border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; box-shadow: 0 0 14px rgba(34,197,94,.35); }
+  .btn:hover { background: #22c55e; }
+  .btn.ghost { background: transparent; color: #7CFC9A; border: 1px solid #1f3a2a; box-shadow: none; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card { background: #121c2e; border: 1px solid #1f3a2a; border-radius: 12px; padding: 16px; }
+  .card .label { color: #9fb3a5; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .card .value { font-size: 32px; font-weight: 800; color: #7CFC9A; margin: 6px 0 2px; }
+  .card .note { color: #9fb3a5; font-size: 12px; }
+  .panel { background: #121c2e; border: 1px solid #1f3a2a; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+  .panel h2 { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 140px; }
+  .chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .chart .bar { width: 100%; max-width: 56px; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, #22c55e, #14532d); min-height: 3px; }
+  .chart .num { font-size: 12px; font-weight: 700; color: #7CFC9A; margin-bottom: 4px; }
+  .chart-labels { display: flex; gap: 8px; margin-top: 6px; }
+  .chart-labels div { flex: 1; text-align: center; font-size: 11px; color: #9fb3a5; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 9px 6px; text-align: left; border-bottom: 1px solid #1c2b3f; }
+  th { color: #9fb3a5; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td a { color: #7CFC9A; text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .muted { color: #9fb3a5; font-size: 13px; line-height: 1.55; }
+  .status { color: #9fb3a5; font-size: 13px; margin-bottom: 16px; }
+  .status.error { color: #fca5a5; }
+  footer { color: #5f7265; font-size: 12px; text-align: center; margin-top: 24px; }
+  @media (max-width: 560px) { header h1 { font-size: 18px; } .card .value { font-size: 26px; } .chart { height: 110px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.png" alt="Logo PikDriver">
+    <div>
+      <h1>PikDriver — Panel administratora</h1>
+      <div class="sub">pikdriver.github.io/admin · statystyki strony i pobrań</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="refreshBtn" type="button">Odśwież dane</button>
+  </header>
+
+  <div class="status" id="status">Pobieranie danych z GitHuba…</div>
+
+  <section class="cards">
+    <div class="card">
+      <div class="label">Pobrania razem</div>
+      <div class="value" id="totalDownloads">—</div>
+      <div class="note">instalator + portable, wszystkie wersje</div>
+    </div>
+    <div class="card">
+      <div class="label">Najnowsza wersja</div>
+      <div class="value" id="latestVersion">—</div>
+      <div class="note" id="latestNote">pobrania najnowszej wersji</div>
+    </div>
+    <div class="card">
+      <div class="label">Wydanych wersji</div>
+      <div class="value" id="releaseCount">—</div>
+      <div class="note">na GitHubie</div>
+    </div>
+    <div class="card">
+      <div class="label">Ostatnie wydanie</div>
+      <div class="value" id="latestDate" style="font-size:22px;padding-top:6px">—</div>
+      <div class="note">data publikacji najnowszej wersji</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Pobrania według wersji</h2>
+    <div class="chart" id="chart"></div>
+    <div class="chart-labels" id="chartLabels"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Pobrania plików</h2>
+    <table>
+      <thead><tr><th>Wersja</th><th>Plik</th><th class="num">Pobrania</th></tr></thead>
+      <tbody id="downloadsBody"><tr><td colspan="3" class="muted">Ładowanie…</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Odwiedziny strony</h2>
+    <p class="muted" style="margin-bottom:14px">
+      Statystyki odwiedzin (ile osób wchodzi na stronę, w jakie dni i godziny,
+      skąd przychodzą) zbiera darmowe narzędzie <strong>GoatCounter</strong> —
+      bez ciasteczek i bez śledzenia ludzi. Żeby zaczęło działać, trzeba raz:
+      założyć darmowe konto GoatCounter, a potem wkleić jego kod na stronę główną.
+      Po zalogowaniu na swoje konto GoatCounter zobaczysz pełne statystyki odwiedzin.
+    </p>
+    <!--
+      ============================================================
+      GOATCOUNTER_CODE — MIEJSCE DO UZUPEŁNIENIA
+      Po założeniu konta na https://www.goatcounter.com wpisz poniżej
+      nazwę swojego konta (np. "pikdriver"), a kod statystyk trzeba
+      dodatkowo wkleić do index.html strony głównej, tuż przed </body>:
+      <script data-goatcounter="https://TWOJE-KONTO.goatcounter.com/count"
+              async src="//gc.zgo.at/count.js"></script>
+      ============================================================
+    -->
+    <script>
+      var GOATCOUNTER_CODE = ""; // <-- tu wpisz nazwę konta GoatCounter, np. "pikdriver"
+    </script>
+    <p id="goatcounterArea">
+      <a class="btn" href="https://www.goatcounter.com" target="_blank" rel="noopener">Załóż darmowe konto GoatCounter</a>
+    </p>
+  </section>
+
+  <footer>Panel administratora PikDrivera · dane pobrań: GitHub API · odwiedziny: GoatCounter</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var API_URL = "https://api.github.com/repos/PikDriver/pikdriver.github.io/releases?per_page=100";
+  function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  if (typeof GOATCOUNTER_CODE !== "undefined" && GOATCOUNTER_CODE) {
+    document.getElementById("goatcounterArea").innerHTML =
+      '<a class="btn" href="https://' + esc(GOATCOUNTER_CODE) +
+      '.goatcounter.com" target="_blank" rel="noopener">Zobacz statystyki odwiedzin (GoatCounter)</a>';
+  }
+  function render(releases) {
+    var total = 0, rows = [], perRelease = [];
+    releases.forEach(function (rel) {
+      var relTotal = 0;
+      (rel.assets || []).forEach(function (asset) {
+        var count = asset.download_count || 0;
+        total += count; relTotal += count;
+        rows.push({ tag: rel.tag_name, name: asset.name, count: count, url: asset.browser_download_url });
+      });
+      perRelease.push({ tag: rel.tag_name, total: relTotal, date: rel.published_at });
+    });
+    document.getElementById("totalDownloads").textContent = fmt(total);
+    document.getElementById("releaseCount").textContent = fmt(releases.length);
+    if (releases.length) {
+      var latest = releases[0];
+      document.getElementById("latestVersion").textContent = latest.tag_name;
+      document.getElementById("latestNote").textContent = fmt(perRelease[0].total) + " pobrań tej wersji";
+      if (latest.published_at) {
+        document.getElementById("latestDate").textContent =
+          new Date(latest.published_at).toLocaleDateString("pl-PL");
+      }
+    }
+    var chartData = perRelease.slice().reverse();
+    var max = Math.max.apply(null, chartData.map(function (r) { return r.total; }).concat([1]));
+    var chart = document.getElementById("chart");
+    var labels = document.getElementById("chartLabels");
+    chart.innerHTML = ""; labels.innerHTML = "";
+    chartData.forEach(function (r) {
+      var col = document.createElement("div");
+      col.className = "col";
+      var pct = Math.max(2, Math.round(r.total / max * 100));
+      col.innerHTML = '<div class="num">' + fmt(r.total) + '</div>' +
+        '<div class="bar" style="height:' + pct + '%" title="' + esc(r.tag) + ": " + fmt(r.total) + ' pobrań"></div>';
+      chart.appendChild(col);
+      var lab = document.createElement("div");
+      lab.textContent = r.tag;
+      labels.appendChild(lab);
+    });
+    var tbody = document.getElementById("downloadsBody");
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="3" class="muted">Brak plików do pobrania.</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map(function (r) {
+        return "<tr><td>" + esc(r.tag) + '</td><td><a href="' + esc(r.url) + '">' +
+          esc(r.name) + '</a></td><td class="num">' + fmt(r.count) + "</td></tr>";
+      }).join("");
+    }
+    var status = document.getElementById("status");
+    status.className = "status";
+    status.textContent = "Dane pobrane z GitHuba: " + new Date().toLocaleString("pl-PL") + ".";
+  }
+  function load() {
+    var status = document.getElementById("status");
+    status.className = "status";
+    status.textContent = "Pobieranie danych z GitHuba…";
+    fetch(API_URL, { headers: { "Accept": "application/vnd.github+json" } })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error("GitHub API: HTTP " + resp.status);
+        return resp.json();
+      })
+      .then(render)
+      .catch(function (err) {
+        status.className = "status error";
+        status.textContent = "Nie udało się pobrać danych z GitHuba (" + err.message + "). Spróbuj odświeżyć za chwilę.";
+      });
+  }
+  document.getElementById("refreshBtn").addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>
