@@ -355,6 +355,33 @@
   .foot-right{margin-left:auto;text-align:right;color:var(--faint);font-size:14px}
   .foot-right .mono{color:var(--muted)}
 
+
+  /* ---------- language switcher ---------- */
+  .lang-switch{position:relative;flex:none}
+  .lang-btn{
+    display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 11px;
+    border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);
+    font-weight:700;font-size:13.5px;letter-spacing:.05em;
+  }
+  .lang-btn:hover{border-color:var(--green)}
+  .lang-btn .caret{color:var(--muted);flex:none}
+  .flag{display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+  .lang-menu{
+    position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:178px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;
+    box-shadow:0 22px 50px rgba(0,0,0,.55);display:none;
+  }
+  .lang-menu.open{display:block}
+  .lang-opt{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    background:none;border:0;border-radius:8px;color:var(--ink);
+    padding:10px 11px;font-size:15px;font-weight:500;min-height:44px;
+  }
+  .lang-opt:hover{background:var(--panel2)}
+  .lang-opt .code{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--faint)}
+  .lang-opt[aria-checked="true"]{color:var(--green)}
+  .lang-opt[aria-checked="true"] .code{color:var(--green)}
+  .nav-dl-short{display:none}
   @media (max-width:960px){
     .hero-in{grid-template-columns:1fr;gap:44px;padding:52px 22px 60px}
     .src-grid,.repair-grid{grid-template-columns:1fr 1fr}
@@ -388,6 +415,21 @@
     .hero-cta{flex-direction:column;align-items:stretch}
     .hero-cta .btn{white-space:nowrap}
   }
+
+  @media (max-width:640px){
+    .nav-in{gap:6px;padding-left:10px;padding-right:10px}
+    .brand b{font-size:13px;letter-spacing:.03em}
+    .lang-btn{padding:7px 8px;gap:5px}
+    .lang-btn .lang-code{display:none}
+    .support-mobile{font-size:13px}
+    .nav .btn{padding:8px 10px;font-size:13px}
+    .nav .btn svg{display:none}
+    .nav-dl-full{display:none}
+    .nav-dl-short{display:inline}
+  }
+  @media (max-width:400px){
+    .brand b{display:none}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none !important}
@@ -410,10 +452,17 @@
       <a href="#faq">Pytania</a>
       <a href="https://ko-fi.com/pikdriver" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">☕ Wsparcie</a>
     </nav>
-    <a class="support-mobile" href="https://ko-fi.com/pikdriver" target="_blank" rel="noopener">☕ Wsparcie</a>
+    <div class="lang-switch" id="langSwitch">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Język / Language">
+        <span id="langFlag"><svg class="flag" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="9" fill="#fff"/><rect y="9" width="24" height="9" fill="#dc143c"/></svg></span><span class="lang-code" id="langCode">PL</span>
+        <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu" aria-label="Język / Language"><button type="button" class="lang-opt" role="menuitemradio" aria-checked="true" data-lang="pl"><svg class="flag" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="9" fill="#fff"/><rect y="9" width="24" height="9" fill="#dc143c"/></svg><span>Polski</span><span class="code">PL</span></button><button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="en"><svg class="flag" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" fill="#012169"/><path d="M0 0L24 18M24 0L0 18" stroke="#fff" stroke-width="3.6"/><path d="M0 0L24 18M24 0L0 18" stroke="#C8102E" stroke-width="1.2"/><path d="M12 0v18M0 9h24" stroke="#fff" stroke-width="6"/><path d="M12 0v18M0 9h24" stroke="#C8102E" stroke-width="3.6"/></svg><span>English</span><span class="code">EN</span></button><button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="de"><svg class="flag" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="6" fill="#000"/><rect y="6" width="24" height="6" fill="#dd0000"/><rect y="12" width="24" height="6" fill="#ffcc00"/></svg><span>Deutsch</span><span class="code">DE</span></button><button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="es"><svg class="flag" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" fill="#aa151b"/><rect y="4.5" width="24" height="9" fill="#f1bf00"/></svg><span>Español</span><span class="code">ES</span></button><button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="uk"><svg class="flag" width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="9" fill="#005bbb"/><rect y="9" width="24" height="9" fill="#ffd500"/></svg><span>Українська</span><span class="code">UK</span></button></div>
+    </div>
+    <a class="support-mobile" href="https://ko-fi.com/pikdriver" target="_blank" rel="noopener">☕ <span>Wsparcie</span></a>
     <a class="btn btn-green" href="#pobierz">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg>
-      Pobierz za darmo
+      <span class="nav-dl-full">Pobierz za darmo</span><span class="nav-dl-short">Pobierz</span>
     </a>
   </div>
 </header>
@@ -423,8 +472,8 @@
   <div class="wrap hero-in">
     <div>
       <span class="ver-chip"><i></i>WERSJA 3.1.5 · WINDOWS 10 / 11</span>
-      <h1>Sterowniki i BIOS.<br><span class="g">Za darmo.</span><br>Bez straszenia.</h1>
-      <p class="lead">PikDriver aktualizuje sterowniki <b>tylko z oficjalnych źródeł producentów</b>, pobiera BIOS po modelu laptopa lub płyty i naprawia typowe awarie jednym kliknięciem. Bez wersji PRO i bez fałszywych alarmów. Wersja instalacyjna albo portable.</p>
+      <h1 data-i18n-html="heroTitle">Sterowniki i BIOS.<br><span class="g">Za darmo.</span><br>Bez straszenia.</h1>
+      <p class="lead" data-i18n-html="heroLead">PikDriver aktualizuje sterowniki <b>tylko z oficjalnych źródeł producentów</b>, pobiera BIOS po modelu laptopa lub płyty i naprawia typowe awarie jednym kliknięciem. Bez wersji PRO i bez fałszywych alarmów. Wersja instalacyjna albo portable.</p>
       <div class="hero-cta">
         <a class="btn btn-green" href="https://github.com/PikDriver/pikdriver.github.io/releases/latest/download/PikDriver-Setup-v3.1.5.exe">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg>
@@ -482,7 +531,7 @@
               <span class="tag">AKTUALNE</span>
             </div>
           </div>
-          <p class="app-note" id="appNote">Skan zakończony. <b>Ty wybierasz, co instalujesz</b> — przed każdą instalacją program zrobi kopię sterowników i punkt przywracania.</p>
+          <p class="app-note" id="appNote" data-i18n-html="appNote">Skan zakończony. <b>Ty wybierasz, co instalujesz</b> — przed każdą instalacją program zrobi kopię sterowników i punkt przywracania.</p>
         </div>
       </div>
     </div>
@@ -497,7 +546,7 @@
     <div class="stat"><b>0 zł</b><span>pełna wersja, bez PRO</span></div>
   </div>
   <div class="stats" style="margin-top:14px">
-    <div class="stat" style="flex:1;text-align:center;border-left:0"><b>3373+</b><span>paczek sterowników producentów w bazie PikDrivera, plus cały katalog Microsoft Update i 49 tys. nazw urządzeń do rozpoznawania sprzętu</span></div>
+    <div class="stat" style="flex:1;text-align:center;border-left:0"><b>3373+</b><span data-i18n-html="statBig">paczek sterowników producentów w bazie PikDrivera, plus cały katalog Microsoft Update i 49 tys. nazw urządzeń do rozpoznawania sprzętu</span></div>
   </div>
 </div>
 
@@ -505,26 +554,26 @@
 <section id="sterowniki">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Sterowniki tylko z <span class="g">oficjalnych źródeł</span></h2>
-      <p>Żadnych przypadkowych paczek z internetu. PikDriver pobiera sterowniki z serwerów Microsoftu i producentów sprzętu — dokładnie te, które producent przygotował dla Twojego modelu.</p>
+      <h2 data-i18n-html="driversTitle">Sterowniki tylko z <span class="g">oficjalnych źródeł</span></h2>
+      <p data-i18n-html="driversIntro">Żadnych przypadkowych paczek z internetu. PikDriver pobiera sterowniki z serwerów Microsoftu i producentów sprzętu — dokładnie te, które producent przygotował dla Twojego modelu.</p>
     </div>
     <div class="src-grid">
       <article class="src-card">
         <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span>
         <h3>Windows Update i katalog Microsoftu</h3>
-        <p>Aktualizacje dopasowane do Twojego sprzętu z Windows Update oraz baza Microsoft Update Catalog wyszukiwana po identyfikatorze urządzenia (HWID) — także dla urządzeń, których Windows nie rozpoznaje.</p>
+        <p data-i18n-html="src1Text">Aktualizacje dopasowane do Twojego sprzętu z Windows Update oraz baza Microsoft Update Catalog wyszukiwana po identyfikatorze urządzenia (HWID) — także dla urządzeń, których Windows nie rozpoznaje.</p>
         <div class="chips"><span>Windows Update</span><span>Microsoft Update Catalog</span><span>HWID</span></div>
       </article>
       <article class="src-card">
         <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span>
         <h3>Katalogi producentów komputerów</h3>
-        <p>Oficjalne katalogi sterowników per model — te same, z których korzystają narzędzia producentów. Program sam je pobiera i odświeża.</p>
+        <p data-i18n-html="src2Text">Oficjalne katalogi sterowników per model — te same, z których korzystają narzędzia producentów. Program sam je pobiera i odświeża.</p>
         <div class="chips"><span>Dell</span><span>HP</span><span>Lenovo</span><span>ASUS</span><span>Surface</span><span>Acer</span><span>Fujitsu</span><span>Panasonic</span></div>
       </article>
       <article class="src-card">
         <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
         <h3>Prosto od producenta układu</h3>
-        <p>Najnowsze sterowniki graficzne i chipsetu bezpośrednio od NVIDIA, AMD i Intela — z nazwami nieznanych urządzeń rozpoznawanymi z baz pci.ids i usb.ids.</p>
+        <p data-i18n-html="src3Text">Najnowsze sterowniki graficzne i chipsetu bezpośrednio od NVIDIA, AMD i Intela — z nazwami nieznanych urządzeń rozpoznawanymi z baz pci.ids i usb.ids.</p>
         <div class="chips"><span>NVIDIA</span><span>AMD</span><span>Intel</span></div>
       </article>
     </div>
@@ -535,16 +584,16 @@
 <section id="bios" class="alt">
   <div class="wrap">
     <div class="sec-head">
-      <h2>BIOS dla serwisantów — <span class="g">tego nie ma konkurencja</span></h2>
-      <p>Naprawiasz laptopy i komputery? Wpisz model, a PikDriver znajdzie i pobierze właściwy plik BIOS z oficjalnego źródła producenta.</p>
+      <h2 data-i18n-html="biosTitle">BIOS dla serwisantów — <span class="g">tego nie ma konkurencja</span></h2>
+      <p data-i18n-html="biosIntro">Naprawiasz laptopy i komputery? Wpisz model, a PikDriver znajdzie i pobierze właściwy plik BIOS z oficjalnego źródła producenta.</p>
     </div>
     <div class="bios-grid">
       <div class="bios-copy">
-        <p>Po skanie widzisz <b>wersję BIOS swojego komputera</b>, a w zakładce BIOS szukasz po nazwie modelu albo kodzie płyty — we wszystkich katalogach naraz albo tylko u wybranego producenta.</p>
+        <p data-i18n-html="biosCopy">Po skanie widzisz <b>wersję BIOS swojego komputera</b>, a w zakładce BIOS szukasz po nazwie modelu albo kodzie płyty — we wszystkich katalogach naraz albo tylko u wybranego producenta.</p>
         <ul class="bios-points">
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>8 marek:</b> ASUS, Dell, HP, Lenovo, Acer, MSI, Gigabyte i ASRock.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Nie udało się pobrać?</b> Program sam zaproponuje otwarcie oficjalnej strony BIOS dla tego modelu — nigdy nie zostajesz z pustymi rękami.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Wgrywanie zawsze ręcznie.</b> Program tylko pobiera plik i ostrzega o ryzyku — aktualizację BIOS wykonujesz świadomie, według instrukcji producenta.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="biosPoint1"><b>8 marek:</b> ASUS, Dell, HP, Lenovo, Acer, MSI, Gigabyte i ASRock.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="biosPoint2"><b>Nie udało się pobrać?</b> Program sam zaproponuje otwarcie oficjalnej strony BIOS dla tego modelu — nigdy nie zostajesz z pustymi rękami.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="biosPoint3"><b>Wgrywanie zawsze ręcznie.</b> Program tylko pobiera plik i ostrzega o ryzyku — aktualizację BIOS wykonujesz świadomie, według instrukcji producenta.</span></li>
         </ul>
       </div>
 
@@ -565,7 +614,7 @@
           <h3 id="biosTitle">Dell — katalog CatalogPC</h3>
           <p id="biosDesc">Szukasz po nazwie modelu (np. „OptiPlex 5055”) albo kodzie SystemID. Program przeszukuje oficjalny katalog Della z setkami paczek BIOS i pobiera właściwy plik.</p>
         </div>
-        <p class="bios-fallback"><b>Przycisk „Strona BIOS producenta”</b> jest zawsze pod ręką — otwiera oficjalną stronę BIOS dla wybranej marki i wpisanego modelu, gdyby pobieranie w programie się nie powiodło.</p>
+        <p class="bios-fallback" data-i18n-html="biosFallback"><b>Przycisk „Strona BIOS producenta”</b> jest zawsze pod ręką — otwiera oficjalną stronę BIOS dla wybranej marki i wpisanego modelu, gdyby pobieranie w programie się nie powiodło.</p>
       </div>
     </div>
   </div>
@@ -575,8 +624,8 @@
 <section id="naprawa">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Centrum napraw — <span class="g">jedno kliknięcie</span></h2>
-      <p>Typowe awarie po aktualizacjach Windows, naprawiane uczciwie: bez licznika „847 znalezionych błędów”. Klikasz tylko to, co naprawdę nie działa. Każda naprawa pyta o zgodę i zapisuje wynik w dzienniku.</p>
+      <h2 data-i18n-html="repairTitle">Centrum napraw — <span class="g">jedno kliknięcie</span></h2>
+      <p data-i18n-html="repairIntro">Typowe awarie po aktualizacjach Windows, naprawiane uczciwie: bez licznika „847 znalezionych błędów”. Klikasz tylko to, co naprawdę nie działa. Każda naprawa pyta o zgodę i zapisuje wynik w dzienniku.</p>
     </div>
     <div class="repair-grid" id="repairGrid">
       <button type="button" class="repair-tile on" data-repair="dzwiek">
@@ -618,34 +667,34 @@
 <section class="alt" id="funkcje">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Bezpieczeństwo i <span class="g">pełna kontrola</span></h2>
-      <p>Program niczego nie instaluje sam. Harmonogram skanów tylko raportuje i pokazuje powiadomienie — decyzja zawsze należy do Ciebie.</p>
+      <h2 data-i18n-html="featuresTitle">Bezpieczeństwo i <span class="g">pełna kontrola</span></h2>
+      <p data-i18n-html="featuresIntro">Program niczego nie instaluje sam. Harmonogram skanów tylko raportuje i pokazuje powiadomienie — decyzja zawsze należy do Ciebie.</p>
     </div>
     <div class="bento">
       <article class="bento-card">
         <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
         <h3>Kopia przed każdą instalacją</h3>
-        <p>Zanim cokolwiek się zmieni, PikDriver zabezpiecza system — a gdy coś pójdzie nie tak, wrócisz do poprzedniego stanu.</p>
+        <p data-i18n-html="safeText">Zanim cokolwiek się zmieni, PikDriver zabezpiecza system — a gdy coś pójdzie nie tak, wrócisz do poprzedniego stanu.</p>
         <ul>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Automatyczna kopia sterowników</b> i punkt przywracania przed każdą instalacją.</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Czyszczenie starych sterowników</b> z magazynu Windows — najnowsza wersja zawsze zostaje, kopia i punkt przywracania przed usunięciem.</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historia skanów</b> z porównaniem zmian i lista ignorowanych aktualizacji.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="safeLi1"><b>Automatyczna kopia sterowników</b> i punkt przywracania przed każdą instalacją.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="safeLi2"><b>Czyszczenie starych sterowników</b> z magazynu Windows — najnowsza wersja zawsze zostaje, kopia i punkt przywracania przed usunięciem.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="safeLi3"><b>Historia skanów</b> z porównaniem zmian i lista ignorowanych aktualizacji.</span></li>
         </ul>
       </article>
       <article class="bento-card">
         <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/><circle cx="12" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg></span>
         <h3>Sprzęt i temperatury</h3>
-        <p>Procesor, pamięć RAM, płyta główna, dyski, karty graficzne i temperatury czujników w jednym miejscu. Gdy Windows nie udostępnia czujników, program pisze wprost <b>„czujniki niedostępne”</b> — zamiast wymyślać liczby.</p>
+        <p data-i18n-html="hwText">Procesor, pamięć RAM, płyta główna, dyski, karty graficzne i temperatury czujników w jednym miejscu. Gdy Windows nie udostępnia czujników, program pisze wprost <b>„czujniki niedostępne”</b> — zamiast wymyślać liczby.</p>
       </article>
       <article class="bento-card">
         <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M8.5 11h5M11 8.5v5"/></svg></span>
         <h3>Nieznane urządzenia po HWID</h3>
-        <p>Żółty trójkąt w Menedżerze urządzeń? Program rozpoznaje urządzenie po identyfikatorze sprzętowym, podpowiada jego nazwę i szuka sterownika w katalogu Microsoftu.</p>
+        <p data-i18n-html="hwidText">Żółty trójkąt w Menedżerze urządzeń? Program rozpoznaje urządzenie po identyfikatorze sprzętowym, podpowiada jego nazwę i szuka sterownika w katalogu Microsoftu.</p>
       </article>
       <article class="bento-card">
         <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9.5 13h5M9.5 17h5"/></svg></span>
         <h3>Raporty HTML i 13 języków</h3>
-        <p>Pełny raport ze skanu w jednym pliku HTML — do archiwum albo wysłania serwisowi. Interfejs, opisy i dziennik w <b>13 językach</b>, tryb jasny i ciemny.</p>
+        <p data-i18n-html="repText">Pełny raport ze skanu w jednym pliku HTML — do archiwum albo wysłania serwisowi. Interfejs, opisy i dziennik w <b>13 językach</b>, tryb jasny i ciemny.</p>
         <div class="lang-row"><span><b>PL</b> Polski</span><span><b>EN</b> English</span><span>+ 11 kolejnych</span></div>
       </article>
     </div>
@@ -656,25 +705,25 @@
 <section id="uczciwosc">
   <div class="wrap">
     <div class="honest">
-      <h2>Zasada PikDrivera: <span class="g">nie straszyć, nie naciągać</span></h2>
-      <p class="sub">Program powstał, bo popularne „aktualizatory sterowników” straszą, blokują podstawowe funkcje i każą płacić. PikDriver robi odwrotnie — i mówi wprost, co wie, a czego nie wie.</p>
+      <h2 data-i18n-html="honestTitle">Zasada PikDrivera: <span class="g">nie straszyć, nie naciągać</span></h2>
+      <p class="sub" data-i18n-html="honestSub">Program powstał, bo popularne „aktualizatory sterowników” straszą, blokują podstawowe funkcje i każą płacić. PikDriver robi odwrotnie — i mówi wprost, co wie, a czego nie wie.</p>
       <div class="compare">
         <div class="compare-col bad">
           <h3>TYPOWA KONKURENCJA</h3>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>„Znaleziono 847 błędów!” — czerwone alarmy przy każdej okazji.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Każdy stary sterownik to „krytyczne zagrożenie”.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Pobieranie za darmo, instalacja dopiero w wersji PRO.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Dodatkowe programy doklejane przy instalacji.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n-html="bad1">„Znaleziono 847 błędów!” — czerwone alarmy przy każdej okazji.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n-html="bad2">Każdy stary sterownik to „krytyczne zagrożenie”.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n-html="bad3">Pobieranie za darmo, instalacja dopiero w wersji PRO.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n-html="bad4">Dodatkowe programy doklejane przy instalacji.</span></li>
           </ul>
         </div>
         <div class="compare-col good">
           <h3>PIKDRIVER</h3>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Stary sterownik to po prostu <b>„do sprawdzenia”</b> — bez paniki.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Program <b>niczego nie instaluje sam</b> — skan raportuje, Ty decydujesz.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Brak wersji PRO.</b> Wszystkie funkcje za darmo, bez blokad.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sterowniki i BIOS <b>tylko z serwerów producentów</b>.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="good1">Stary sterownik to po prostu <b>„do sprawdzenia”</b> — bez paniki.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="good2">Program <b>niczego nie instaluje sam</b> — skan raportuje, Ty decydujesz.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="good3"><b>Brak wersji PRO.</b> Wszystkie funkcje za darmo, bez blokad.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span data-i18n-html="good4">Sterowniki i BIOS <b>tylko z serwerów producentów</b>.</span></li>
           </ul>
         </div>
       </div>
@@ -686,8 +735,8 @@
 <section id="pobierz" class="alt">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Pobierz <span class="g">PikDriver</span></h2>
-      <p>Dwie wersje do wyboru: instalacyjna ze skrótem na pulpicie albo portable bez instalacji. Działa na Windows 10 i 11.</p>
+      <h2 data-i18n-html="dlTitle">Pobierz <span class="g">PikDriver</span></h2>
+      <p data-i18n-html="dlIntro">Dwie wersje do wyboru: instalacyjna ze skrótem na pulpicie albo portable bez instalacji. Działa na Windows 10 i 11.</p>
     </div>
     <div class="dl-grid">
       <div class="dl-card">
@@ -711,7 +760,7 @@
         <a class="btn" href="https://github.com/PikDriver/pikdriver.github.io/releases/latest/download/pikdriver-v3.1.5-windows.zip" style="margin-top:10px">
           Pobierz wersję portable (ZIP)
         </a>
-        <p class="dl-note" id="dlNote">Instalator tworzy skrót na pulpicie i w menu Start. Wersja portable działa bez instalacji — rozpakuj i uruchom. Pobieranie z oficjalnych wydań na GitHubie.</p>
+        <p class="dl-note" id="dlNote" data-i18n-html="dlNote">Instalator tworzy skrót na pulpicie i w menu Start. Wersja portable działa bez instalacji — rozpakuj i uruchom. Pobieranie z oficjalnych wydań na GitHubie.</p>
       </div>
 
       <div>
@@ -720,14 +769,14 @@
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>
             Przy pierwszym uruchomieniu: SmartScreen
           </h3>
-          <p>PikDriver <b>nie jest jeszcze podpisany cyfrowo</b>, więc Windows może pokazać niebieskie okno SmartScreen „System Windows ochronił ten komputer”. To standardowe ostrzeżenie dla nowych programów spoza sklepu Microsoftu.</p>
+          <p data-i18n-html="smartText">PikDriver <b>nie jest jeszcze podpisany cyfrowo</b>, więc Windows może pokazać niebieskie okno SmartScreen „System Windows ochronił ten komputer”. To standardowe ostrzeżenie dla nowych programów spoza sklepu Microsoftu.</p>
           <ol>
-            <li>Kliknij <b>„Więcej informacji”</b>.</li>
-            <li>Kliknij <b>„Uruchom mimo to”</b>.</li>
-            <li>Program uruchomi się normalnie — ostrzeżenie pokazuje się tylko raz.</li>
+            <li data-i18n-html="smartLi1">Kliknij <b>„Więcej informacji”</b>.</li>
+            <li data-i18n-html="smartLi2">Kliknij <b>„Uruchom mimo to”</b>.</li>
+            <li data-i18n-html="smartLi3">Program uruchomi się normalnie — ostrzeżenie pokazuje się tylko raz.</li>
           </ol>
         </div>
-        <p class="req"><b>Wymagania:</b> Windows 10 lub 11, połączenie z internetem do pobierania sterowników i BIOS. Uprawnienia administratora są potrzebne dopiero przy instalacji sterowników i naprawach — program poprosi o nie w odpowiednim momencie.</p>
+        <p class="req" data-i18n-html="req"><b>Wymagania:</b> Windows 10 lub 11, połączenie z internetem do pobierania sterowników i BIOS. Uprawnienia administratora są potrzebne dopiero przy instalacji sterowników i naprawach — program poprosi o nie w odpowiednim momencie.</p>
       </div>
     </div>
   </div>
@@ -738,9 +787,9 @@
 <section id="wsparcie">
   <div class="wrap" style="text-align:center">
     <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
-      <h2>☕ Wesprzyj <span class="g">PikDriver</span> i postaw kawę</h2>
+      <h2 data-i18n-html="supportTitle">☕ Wesprzyj <span class="g">PikDriver</span> i postaw kawę</h2>
     </div>
-    <p style="color:var(--muted);font-size:18px;max-width:38em;margin:0 auto 26px">PikDriver jest i będzie darmowy — bez PRO, bez straszenia, bez reklam. Jeśli oszczędził Ci czasu, możesz postawić kawę. Wpłaty idą na rozwój programu.</p>
+    <p style="color:var(--muted);font-size:18px;max-width:38em;margin:0 auto 26px" data-i18n-html="supportText">PikDriver jest i będzie darmowy — bez PRO, bez straszenia, bez reklam. Jeśli oszczędził Ci czasu, możesz postawić kawę. Wpłaty idą na rozwój programu.</p>
     <a class="btn btn-green" href="https://ko-fi.com/pikdriver" target="_blank" rel="noopener">Postaw kawę ☕</a>
     <p class="dl-note" style="margin-top:14px">Karta • Przelewy24 • Apple Pay • Google Pay — przez Ko-fi</p>
   </div>
@@ -749,28 +798,28 @@
 <section id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Częste <span class="g">pytania</span></h2>
+      <h2 data-i18n-html="faqTitle">Częste <span class="g">pytania</span></h2>
     </div>
     <div class="faq">
       <details>
         <summary>Czy PikDriver jest naprawdę darmowy?</summary>
-        <p>Tak. <b>Wszystkie funkcje są dostępne za darmo i nie ma wersji PRO</b> — sterowniki, BIOS, Centrum napraw, harmonogram i raporty działają bez żadnych blokad i limitów.</p>
+        <p data-i18n-html="faq1">Tak. <b>Wszystkie funkcje są dostępne za darmo i nie ma wersji PRO</b> — sterowniki, BIOS, Centrum napraw, harmonogram i raporty działają bez żadnych blokad i limitów.</p>
       </details>
       <details>
         <summary>Skąd pochodzą sterowniki i pliki BIOS?</summary>
-        <p>Wyłącznie z oficjalnych źródeł: Windows Update, Microsoft Update Catalog, katalogów producentów komputerów (Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic) oraz serwerów NVIDIA, AMD i Intela. PikDriver nie przechowuje żadnych plików — <b>pobiera je prosto z serwerów producentów</b>.</p>
+        <p data-i18n-html="faq2">Wyłącznie z oficjalnych źródeł: Windows Update, Microsoft Update Catalog, katalogów producentów komputerów (Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic) oraz serwerów NVIDIA, AMD i Intela. PikDriver nie przechowuje żadnych plików — <b>pobiera je prosto z serwerów producentów</b>.</p>
       </details>
       <details>
         <summary>Czy program sam coś zainstaluje albo zaktualizuje BIOS?</summary>
-        <p>Nie. Skan tylko raportuje, a harmonogram pokazuje powiadomienie. <b>Każdą instalację zatwierdzasz sam</b>, a przed nią powstaje kopia sterowników i punkt przywracania. BIOS program jedynie pobiera — wgrywanie odbywa się ręcznie, według instrukcji producenta, bo to operacja, przy której nie wolno zgadywać.</p>
+        <p data-i18n-html="faq3">Nie. Skan tylko raportuje, a harmonogram pokazuje powiadomienie. <b>Każdą instalację zatwierdzasz sam</b>, a przed nią powstaje kopia sterowników i punkt przywracania. BIOS program jedynie pobiera — wgrywanie odbywa się ręcznie, według instrukcji producenta, bo to operacja, przy której nie wolno zgadywać.</p>
       </details>
       <details>
         <summary>Co, jeśli nie uda się pobrać BIOS dla mojego modelu?</summary>
-        <p>Program zaproponuje otwarcie <b>oficjalnej strony BIOS producenta</b> dla wpisanego modelu — przycisk „Strona BIOS producenta” jest też zawsze dostępny w zakładce BIOS. Stamtąd pobierzesz plik ręcznie.</p>
+        <p data-i18n-html="faq4">Program zaproponuje otwarcie <b>oficjalnej strony BIOS producenta</b> dla wpisanego modelu — przycisk „Strona BIOS producenta” jest też zawsze dostępny w zakładce BIOS. Stamtąd pobierzesz plik ręcznie.</p>
       </details>
       <details>
         <summary>Dlaczego Windows pokazuje ostrzeżenie SmartScreen?</summary>
-        <p>Bo program nie ma jeszcze podpisu cyfrowego — to normalne dla nowych aplikacji spoza sklepu Microsoftu. Kliknij <b>„Więcej informacji” → „Uruchom mimo to”</b>; ostrzeżenie pojawia się tylko przy pierwszym uruchomieniu.</p>
+        <p data-i18n-html="faq5">Bo program nie ma jeszcze podpisu cyfrowego — to normalne dla nowych aplikacji spoza sklepu Microsoftu. Kliknij <b>„Więcej informacji” → „Uruchom mimo to”</b>; ostrzeżenie pojawia się tylko przy pierwszym uruchomieniu.</p>
       </details>
     </div>
   </div>
@@ -796,6 +845,123 @@
 <script>
 (function(){
   "use strict";
+  var LANGS = ["pl","en","de","es","uk"];
+  var TEXT = {"Sterowniki": ["Drivers", "Treiber", "Controladores", "Драйвери"], "Centrum napraw": ["Repair Center", "Reparaturzentrum", "Centro de reparación", "Центр ремонту"], "Uczciwość": ["Honesty", "Ehrlichkeit", "Honestidad", "Чесність"], "Pytania": ["FAQ", "Fragen", "Preguntas", "Питання"], "☕ Wsparcie": ["☕ Support", "☕ Unterstützung", "☕ Apoyo", "☕ Підтримка"], "Wsparcie": ["Support", "Unterstützung", "Apoyo", "Підтримка"], "Pobierz za darmo": ["Download free", "Kostenlos herunterladen", "Descargar gratis", "Завантажити безкоштовно"], "Pobierz": ["Download", "Download", "Descargar", "Завантажити"], "WERSJA 3.1.5 · WINDOWS 10 / 11": ["VERSION 3.1.5 · WINDOWS 10 / 11", "VERSION 3.1.5 · WINDOWS 10 / 11", "VERSIÓN 3.1.5 · WINDOWS 10 / 11", "ВЕРСІЯ 3.1.5 · WINDOWS 10 / 11"], "Pobierz v3.1.5": ["Download v3.1.5", "v3.1.5 herunterladen", "Descargar v3.1.5", "Завантажити v3.1.5"], "Zobacz BIOS dla serwisantów": ["See BIOS for technicians", "BIOS für Techniker ansehen", "Ver BIOS para técnicos", "BIOS для сервісних фахівців"], "13,9 MB · instalator lub portable": ["13.9 MB · installer or portable", "13,9 MB · Installer oder portable", "13,9 MB · instalador o portable", "13,9 МБ · інсталятор або portable"], "Brak wersji PRO": ["No PRO version", "Keine PRO-Version", "Sin versión PRO", "Без версії PRO"], "13 języków": ["13 languages", "13 Sprachen", "13 idiomas", "13 мов"], "Skanowanie": ["Scan", "Scan", "Escaneo", "Сканування"], "Naprawa": ["Repair", "Reparatur", "Reparación", "Ремонт"], "Sprzęt": ["Hardware", "Hardware", "Hardware", "Обладнання"], "Dziennik": ["Log", "Protokoll", "Registro", "Журнал"], "Skanowanie sterowników": ["Driver scan", "Treiber-Scan", "Escaneo de controladores", "Сканування драйверів"], "BIOS po modelu": ["BIOS by model", "BIOS nach Modell", "BIOS por modelo", "BIOS за моделлю"], "Źródła: Windows Update · katalog producenta · NVIDIA / AMD / Intel": ["Sources: Windows Update · manufacturer catalog · NVIDIA / AMD / Intel", "Quellen: Windows Update · Herstellerkatalog · NVIDIA / AMD / Intel", "Fuentes: Windows Update · catálogo del fabricante · NVIDIA / AMD / Intel", "Джерела: Windows Update · каталог виробника · NVIDIA / AMD / Intel"], "Skanuj": ["Scan", "Scannen", "Escanear", "Сканувати"], "Skanuję…": ["Scanning…", "Scanne…", "Escaneando…", "Сканую…"], "Skanuj ponownie": ["Scan again", "Erneut scannen", "Escanear de nuevo", "Сканувати ще раз"], "Gotowy do skanowania. Nic nie zostanie zainstalowane bez Twojej zgody.": ["Ready to scan. Nothing will be installed without your consent.", "Bereit zum Scannen. Ohne deine Zustimmung wird nichts installiert.", "Listo para escanear. No se instalará nada sin tu consentimiento.", "Готово до сканування. Нічого не буде встановлено без твоєї згоди."], "Sprawdzam Windows Update…": ["Checking Windows Update…", "Prüfe Windows Update…", "Comprobando Windows Update…", "Перевіряю Windows Update…"], "Przeszukuję katalog producenta komputera…": ["Searching the computer manufacturer's catalog…", "Durchsuche den Katalog des Computerherstellers…", "Buscando en el catálogo del fabricante del equipo…", "Шукаю в каталозі виробника комп'ютера…"], "Pytam NVIDIA / AMD / Intel o najnowsze wersje…": ["Asking NVIDIA / AMD / Intel for the latest versions…", "Frage NVIDIA / AMD / Intel nach den neuesten Versionen…", "Consultando a NVIDIA / AMD / Intel las versiones más recientes…", "Запитую NVIDIA / AMD / Intel про найновіші версії…"], "Rozpoznaję nieznane urządzenia po HWID…": ["Identifying unknown devices by HWID…", "Erkenne unbekannte Geräte per HWID…", "Identificando dispositivos desconocidos por HWID…", "Розпізнаю невідомі пристрої за HWID…"], "Gotowe: 2 aktualizacje, 1 sterownik do sprawdzenia, reszta aktualna.": ["Done: 2 updates, 1 driver to check, the rest up to date.", "Fertig: 2 Updates, 1 Treiber zu prüfen, der Rest aktuell.", "Listo: 2 actualizaciones, 1 controlador por comprobar, el resto actualizado.", "Готово: 2 оновлення, 1 драйвер до перевірки, решта актуальна."], "Karta graficzna NVIDIA": ["NVIDIA graphics card", "NVIDIA-Grafikkarte", "Tarjeta gráfica NVIDIA", "Відеокарта NVIDIA"], "nowsza wersja prosto od NVIDIA": ["newer version straight from NVIDIA", "neuere Version direkt von NVIDIA", "versión más reciente directamente de NVIDIA", "новіша версія безпосередньо від NVIDIA"], "AKTUALIZACJA": ["UPDATE", "UPDATE", "ACTUALIZACIÓN", "ОНОВЛЕННЯ"], "dostępna w Windows Update": ["available in Windows Update", "in Windows Update verfügbar", "disponible en Windows Update", "доступно у Windows Update"], "Dźwięk Realtek": ["Realtek audio", "Realtek-Audio", "Audio Realtek", "Звук Realtek"], "starsza wersja — producent nie oferuje nowszej dla tego modelu": ["older version — the manufacturer offers no newer one for this model", "ältere Version — der Hersteller bietet für dieses Modell keine neuere an", "versión antigua: el fabricante no ofrece una más reciente para este modelo", "старіша версія — виробник не пропонує новішої для цієї моделі"], "DO SPRAWDZENIA": ["TO CHECK", "ZU PRÜFEN", "POR COMPROBAR", "ДО ПЕРЕВІРКИ"], "Chipset i urządzenia systemowe": ["Chipset and system devices", "Chipsatz und Systemgeräte", "Chipset y dispositivos del sistema", "Чипсет і системні пристрої"], "katalog producenta komputera": ["computer manufacturer's catalog", "Katalog des Computerherstellers", "catálogo del fabricante del equipo", "каталог виробника комп'ютера"], "AKTUALNE": ["UP TO DATE", "AKTUELL", "ACTUALIZADO", "АКТУАЛЬНО"], "katalogów producentów PC": ["PC manufacturer catalogs", "Kataloge von PC-Herstellern", "catálogos de fabricantes de PC", "каталогів виробників ПК"], "marek z BIOS po modelu": ["brands with BIOS by model", "Marken mit BIOS nach Modell", "marcas con BIOS por modelo", "брендів із BIOS за моделлю"], "języków interfejsu": ["interface languages", "Oberflächensprachen", "idiomas de la interfaz", "мов інтерфейсу"], "0 zł": ["€0", "0 €", "0 €", "0 €"], "pełna wersja, bez PRO": ["full version, no PRO", "Vollversion, ohne PRO", "versión completa, sin PRO", "повна версія, без PRO"], "Windows Update i katalog Microsoftu": ["Windows Update and Microsoft catalog", "Windows Update und Microsoft-Katalog", "Windows Update y catálogo de Microsoft", "Windows Update і каталог Microsoft"], "Katalogi producentów komputerów": ["Computer manufacturer catalogs", "Kataloge der Computerhersteller", "Catálogos de fabricantes de equipos", "Каталоги виробників комп'ютерів"], "Prosto od producenta układu": ["Straight from the chip maker", "Direkt vom Chiphersteller", "Directamente del fabricante del chip", "Безпосередньо від виробника чипа"], "Sprawdź, jak działa BIOS dla Twojej marki": ["See how BIOS works for your brand", "So funktioniert BIOS für deine Marke", "Mira cómo funciona el BIOS para tu marca", "Перевір, як працює BIOS для твого бренду"], "Dźwięk": ["Audio", "Audio", "Audio", "Звук"], "Zniknął dźwięk po aktualizacji?": ["Sound gone after an update?", "Kein Ton mehr nach einem Update?", "¿Sin sonido tras una actualización?", "Зник звук після оновлення?"], "Pendrive lub mysz przestały działać?": ["USB drive or mouse stopped working?", "USB-Stick oder Maus funktionieren nicht mehr?", "¿La memoria USB o el ratón dejaron de funcionar?", "Флешка або миша перестали працювати?"], "Sieć": ["Network", "Netzwerk", "Red", "Мережа"], "Połączony, ale internetu brak?": ["Connected, but no internet?", "Verbunden, aber kein Internet?", "¿Conectado, pero sin internet?", "Підключено, але немає інтернету?"], "Drukarka": ["Printer", "Drucker", "Impresora", "Принтер"], "Wydruk stoi w kolejce?": ["Print job stuck in the queue?", "Druckauftrag hängt in der Warteschlange?", "¿La impresión está atascada en la cola?", "Друк завис у черзі?"], "Aktualizacje stoją w miejscu?": ["Updates stuck in place?", "Updates hängen fest?", "¿Las actualizaciones están atascadas?", "Оновлення зависли?"], "Pliki tymczasowe": ["Temporary files", "Temporäre Dateien", "Archivos temporales", "Тимчасові файли"], "Mało miejsca na dysku?": ["Running low on disk space?", "Wenig Speicherplatz auf der Festplatte?", "¿Poco espacio en el disco?", "Мало місця на диску?"], "Naprawa dźwięku": ["Audio repair", "Audio-Reparatur", "Reparación de audio", "Ремонт звуку"], "Naprawa USB": ["USB repair", "USB-Reparatur", "Reparación de USB", "Ремонт USB"], "Naprawa sieci": ["Network repair", "Netzwerk-Reparatur", "Reparación de red", "Ремонт мережі"], "Naprawa drukarki": ["Printer repair", "Drucker-Reparatur", "Reparación de impresora", "Ремонт принтера"], "Naprawa Windows Update": ["Windows Update repair", "Windows-Update-Reparatur", "Reparación de Windows Update", "Ремонт Windows Update"], "Czyszczenie plików tymczasowych": ["Temporary file cleanup", "Bereinigung temporärer Dateien", "Limpieza de archivos temporales", "Очищення тимчасових файлів"], "Kopia przed każdą instalacją": ["Backup before every installation", "Sicherung vor jeder Installation", "Copia de seguridad antes de cada instalación", "Резервна копія перед кожним встановленням"], "Sprzęt i temperatury": ["Hardware and temperatures", "Hardware und Temperaturen", "Hardware y temperaturas", "Обладнання і температури"], "Nieznane urządzenia po HWID": ["Unknown devices by HWID", "Unbekannte Geräte per HWID", "Dispositivos desconocidos por HWID", "Невідомі пристрої за HWID"], "Raporty HTML i 13 języków": ["HTML reports and 13 languages", "HTML-Berichte und 13 Sprachen", "Informes HTML y 13 idiomas", "HTML-звіти і 13 мов"], "+ 11 kolejnych": ["+ 11 more", "+ 11 weitere", "+ 11 más", "+ ще 11"], "TYPOWA KONKURENCJA": ["TYPICAL COMPETITION", "TYPISCHE KONKURRENZ", "LA COMPETENCIA TÍPICA", "ТИПОВА КОНКУРЕНЦІЯ"], "Windows · instalator EXE albo paczka portable ZIP": ["Windows · EXE installer or portable ZIP package", "Windows · EXE-Installer oder portable ZIP-Datei", "Windows · instalador EXE o paquete portable ZIP", "Windows · інсталятор EXE або portable ZIP-пакет"], "System": ["System", "System", "Sistema", "Система"], "Rozmiar": ["Size", "Größe", "Tamaño", "Розмір"], "13,9 MB": ["13.9 MB", "13,9 MB", "13,9 MB", "13,9 МБ"], "Cena": ["Price", "Preis", "Precio", "Ціна"], "Za darmo, bez PRO": ["Free, no PRO", "Kostenlos, ohne PRO", "Gratis, sin PRO", "Безкоштовно, без PRO"], "Języki": ["Languages", "Sprachen", "Idiomas", "Мови"], "13, w tym polski": ["13, including Polish", "13, darunter Polnisch", "13, incluido el polaco", "13, зокрема польська"], "Pobierz instalator v3.1.5": ["Download installer v3.1.5", "Installer v3.1.5 herunterladen", "Descargar instalador v3.1.5", "Завантажити інсталятор v3.1.5"], "Pobierz wersję portable (ZIP)": ["Download portable version (ZIP)", "Portable Version herunterladen (ZIP)", "Descargar versión portable (ZIP)", "Завантажити portable-версію (ZIP)"], "Przy pierwszym uruchomieniu: SmartScreen": ["On first launch: SmartScreen", "Beim ersten Start: SmartScreen", "En el primer inicio: SmartScreen", "Під час першого запуску: SmartScreen"], "Postaw kawę ☕": ["Buy me a coffee ☕", "Spendier einen Kaffee ☕", "Invítame a un café ☕", "Постав каву ☕"], "Karta • Przelewy24 • Apple Pay • Google Pay — przez Ko-fi": ["Card • Przelewy24 • Apple Pay • Google Pay — via Ko-fi", "Karte • Przelewy24 • Apple Pay • Google Pay — über Ko-fi", "Tarjeta • Przelewy24 • Apple Pay • Google Pay — mediante Ko-fi", "Картка • Przelewy24 • Apple Pay • Google Pay — через Ko-fi"], "Czy PikDriver jest naprawdę darmowy?": ["Is PikDriver really free?", "Ist PikDriver wirklich kostenlos?", "¿PikDriver es realmente gratis?", "Чи справді PikDriver безкоштовний?"], "Skąd pochodzą sterowniki i pliki BIOS?": ["Where do the drivers and BIOS files come from?", "Woher stammen die Treiber und BIOS-Dateien?", "¿De dónde vienen los controladores y los archivos BIOS?", "Звідки беруться драйвери та файли BIOS?"], "Czy program sam coś zainstaluje albo zaktualizuje BIOS?": ["Will the program install anything or update the BIOS by itself?", "Installiert das Programm selbst etwas oder aktualisiert es das BIOS?", "¿El programa instalará algo o actualizará el BIOS por sí solo?", "Чи встановить програма щось сама або оновить BIOS?"], "Co, jeśli nie uda się pobrać BIOS dla mojego modelu?": ["What if the BIOS for my model can't be downloaded?", "Was, wenn sich das BIOS für mein Modell nicht herunterladen lässt?", "¿Qué pasa si no se puede descargar el BIOS para mi modelo?", "Що, якщо не вдасться завантажити BIOS для моєї моделі?"], "Dlaczego Windows pokazuje ostrzeżenie SmartScreen?": ["Why does Windows show a SmartScreen warning?", "Warum zeigt Windows eine SmartScreen-Warnung?", "¿Por qué Windows muestra una advertencia de SmartScreen?", "Чому Windows показує попередження SmartScreen?"], "Sterowniki i BIOS pobierane są z serwerów producentów sprzętu. Nazwy Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic, MSI, Gigabyte, ASRock, NVIDIA, AMD i Intel należą do ich właścicieli.": ["Drivers and BIOS are downloaded from hardware manufacturers' servers. The names Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic, MSI, Gigabyte, ASRock, NVIDIA, AMD and Intel belong to their owners.", "Treiber und BIOS werden von den Servern der Hardwarehersteller heruntergeladen. Die Namen Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic, MSI, Gigabyte, ASRock, NVIDIA, AMD und Intel gehören ihren Eigentümern.", "Los controladores y el BIOS se descargan de los servidores de los fabricantes de hardware. Los nombres Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic, MSI, Gigabyte, ASRock, NVIDIA, AMD e Intel pertenecen a sus propietarios.", "Драйвери та BIOS завантажуються із серверів виробників обладнання. Назви Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic, MSI, Gigabyte, ASRock, NVIDIA, AMD та Intel належать їхнім власникам."], "v3.1.5 · Windows 10/11 · 13,9 MB": ["v3.1.5 · Windows 10/11 · 13.9 MB", "v3.1.5 · Windows 10/11 · 13,9 MB", "v3.1.5 · Windows 10/11 · 13,9 MB", "v3.1.5 · Windows 10/11 · 13,9 МБ"], "SPRAWDZONE NA ŻYWO": ["VERIFIED LIVE", "LIVE GEPRÜFT", "VERIFICADO EN VIVO", "ПЕРЕВІРЕНО НАЖИВО"], "OFICJALNE ŹRÓDŁO HP": ["OFFICIAL HP SOURCE", "OFFIZIELLE HP-QUELLE", "FUENTE OFICIAL DE HP", "ОФІЦІЙНЕ ДЖЕРЕЛО HP"], "OFICJALNE ŹRÓDŁO ACERA": ["OFFICIAL ACER SOURCE", "OFFIZIELLE ACER-QUELLE", "FUENTE OFICIAL DE ACER", "ОФІЦІЙНЕ ДЖЕРЕЛО ACER"], "STRONA MODELU PŁYTY": ["MOTHERBOARD MODEL PAGE", "SEITE DES BOARD-MODELLS", "PÁGINA DEL MODELO DE PLACA", "СТОРІНКА МОДЕЛІ ПЛАТИ"], "ASUS — po kodzie modelu": ["ASUS — by model code", "ASUS — nach Modellcode", "ASUS — por código de modelo", "ASUS — за кодом моделі"], "Wpisz kod modelu laptopa lub płyty, a program znajdzie plik BIOS w oficjalnych zasobach ASUS i pobierze go na dysk.": ["Enter the laptop or motherboard model code and the program will find the BIOS file in official ASUS resources and download it.", "Gib den Modellcode des Laptops oder Boards ein, und das Programm findet die BIOS-Datei in den offiziellen ASUS-Ressourcen und lädt sie herunter.", "Introduce el código de modelo del portátil o de la placa y el programa encontrará el archivo BIOS en los recursos oficiales de ASUS y lo descargará.", "Введи код моделі ноутбука або плати, і програма знайде файл BIOS в офіційних ресурсах ASUS та завантажить його."], "Dell — katalog CatalogPC": ["Dell — CatalogPC catalog", "Dell — CatalogPC-Katalog", "Dell — catálogo CatalogPC", "Dell — каталог CatalogPC"], "Szukasz po nazwie modelu (np. „OptiPlex 5055”) albo kodzie SystemID. Program przeszukuje oficjalny katalog Della z setkami paczek BIOS i pobiera właściwy plik.": ["Search by model name (e.g. “OptiPlex 5055”) or SystemID code. The program searches Dell's official catalog with hundreds of BIOS packages and downloads the right file.", "Suche nach Modellname (z. B. „OptiPlex 5055“) oder SystemID-Code. Das Programm durchsucht Dells offiziellen Katalog mit Hunderten BIOS-Paketen und lädt die richtige Datei herunter.", "Busca por nombre de modelo (p. ej. «OptiPlex 5055») o código SystemID. El programa busca en el catálogo oficial de Dell, con cientos de paquetes BIOS, y descarga el archivo correcto.", "Шукай за назвою моделі (напр. «OptiPlex 5055») або кодом SystemID. Програма переглядає офіційний каталог Dell із сотнями пакетів BIOS і завантажує потрібний файл."], "HP — pliki HP Image Assistant": ["HP — HP Image Assistant files", "HP — Dateien des HP Image Assistant", "HP — archivos de HP Image Assistant", "HP — файли HP Image Assistant"], "Program korzysta z oficjalnych plików referencyjnych HP Image Assistant per platforma — szukasz po nazwie modelu albo kodzie płyty. Gdyby pobranie się nie powiodło, otworzy stronę wsparcia HP.": ["The program uses official HP Image Assistant reference files per platform — search by model name or board code. If the download fails, it will open the HP support page.", "Das Programm nutzt offizielle Referenzdateien des HP Image Assistant pro Plattform — suche nach Modellname oder Board-Code. Schlägt der Download fehl, öffnet es die HP-Supportseite.", "El programa usa los archivos de referencia oficiales de HP Image Assistant por plataforma: busca por nombre de modelo o código de placa. Si la descarga falla, abrirá la página de soporte de HP.", "Програма використовує офіційні довідкові файли HP Image Assistant для кожної платформи — шукай за назвою моделі або кодом плати. Якщо завантаження не вдасться, відкриється сторінка підтримки HP."], "Lenovo — katalog per model": ["Lenovo — catalog by model", "Lenovo — Katalog nach Modell", "Lenovo — catálogo por modelo", "Lenovo — каталог за моделлю"], "Szukasz po nazwie (np. ThinkPad T490) albo typie maszyny (np. „20N2”). Program pobiera BIOS z oficjalnego katalogu Lenovo dla dokładnie tego modelu.": ["Search by name (e.g. ThinkPad T490) or machine type (e.g. “20N2”). The program downloads the BIOS from Lenovo's official catalog for exactly that model.", "Suche nach Name (z. B. ThinkPad T490) oder Maschinentyp (z. B. „20N2“). Das Programm lädt das BIOS aus Lenovos offiziellem Katalog für genau dieses Modell herunter.", "Busca por nombre (p. ej. ThinkPad T490) o tipo de máquina (p. ej. «20N2»). El programa descarga el BIOS del catálogo oficial de Lenovo para ese modelo exacto.", "Шукай за назвою (напр. ThinkPad T490) або типом машини (напр. «20N2»). Програма завантажує BIOS з офіційного каталогу Lenovo саме для цієї моделі."], "Acer — po modelu": ["Acer — by model", "Acer — nach Modell", "Acer — por modelo", "Acer — за моделлю"], "Program szuka BIOS w oficjalnych zasobach Acera dla wpisanego modelu. Jeśli nic nie znajdzie, zaproponuje otwarcie strony wsparcia Acera dla tego modelu.": ["The program searches official Acer resources for the BIOS for the model you enter. If it finds nothing, it will offer to open the Acer support page for that model.", "Das Programm sucht in den offiziellen Acer-Ressourcen nach dem BIOS für das eingegebene Modell. Findet es nichts, bietet es an, die Acer-Supportseite für dieses Modell zu öffnen.", "El programa busca el BIOS en los recursos oficiales de Acer para el modelo introducido. Si no encuentra nada, ofrecerá abrir la página de soporte de Acer para ese modelo.", "Програма шукає BIOS в офіційних ресурсах Acer для введеної моделі. Якщо нічого не знайде, запропонує відкрити сторінку підтримки Acer для цієї моделі."], "MSI — strona modelu płyty głównej": ["MSI — motherboard model page", "MSI — Seite des Board-Modells", "MSI — página del modelo de placa base", "MSI — сторінка моделі материнської плати"], "MSI nie udostępnia katalogu, więc program czyta oficjalną stronę modelu płyty (np. MAG B650 TOMAHAWK WIFI) i wyciąga linki BIOS. Gdy strona zablokuje program, otworzy ją w Twojej przeglądarce.": ["MSI doesn't provide a catalog, so the program reads the official motherboard model page (e.g. MAG B650 TOMAHAWK WIFI) and extracts the BIOS links. If the site blocks the program, it will open the page in your browser.", "MSI stellt keinen Katalog bereit, also liest das Programm die offizielle Seite des Board-Modells (z. B. MAG B650 TOMAHAWK WIFI) und zieht die BIOS-Links heraus. Blockiert die Seite das Programm, öffnet es sie in deinem Browser.", "MSI no ofrece un catálogo, así que el programa lee la página oficial del modelo de placa (p. ej. MAG B650 TOMAHAWK WIFI) y extrae los enlaces del BIOS. Si el sitio bloquea el programa, abrirá la página en tu navegador.", "MSI не надає каталогу, тому програма читає офіційну сторінку моделі плати (напр. MAG B650 TOMAHAWK WIFI) і витягує посилання на BIOS. Якщо сайт заблокує програму, вона відкриє сторінку у твоєму браузері."], "Gigabyte — strona modelu płyty głównej": ["Gigabyte — motherboard model page", "Gigabyte — Seite des Board-Modells", "Gigabyte — página del modelo de placa base", "Gigabyte — сторінка моделі материнської плати"], "Program próbuje odczytać linki BIOS z oficjalnej strony modelu płyty Gigabyte. Jeśli zabezpieczenia strony na to nie pozwolą, jednym kliknięciem przejdziesz na tę stronę i pobierzesz plik ręcznie.": ["The program tries to read BIOS links from the official Gigabyte motherboard model page. If the site's protections don't allow it, one click takes you to that page to download the file manually.", "Das Programm versucht, BIOS-Links von der offiziellen Seite des Gigabyte-Board-Modells zu lesen. Lassen die Schutzmaßnahmen der Seite das nicht zu, gelangst du mit einem Klick dorthin und lädst die Datei manuell herunter.", "El programa intenta leer los enlaces del BIOS desde la página oficial del modelo de placa Gigabyte. Si las protecciones del sitio no lo permiten, con un clic llegarás a esa página y descargarás el archivo manualmente.", "Програма намагається прочитати посилання на BIOS з офіційної сторінки моделі плати Gigabyte. Якщо захист сайту не дозволить, одним кліком перейдеш на цю сторінку й завантажиш файл вручну."], "ASRock — strona modelu płyty głównej": ["ASRock — motherboard model page", "ASRock — Seite des Board-Modells", "ASRock — página del modelo de placa base", "ASRock — сторінка моделі материнської плати"], "Program próbuje odczytać linki BIOS z oficjalnej strony modelu płyty ASRock. Gdy strona pokaże zabezpieczenie antybotowe, program otworzy ją w przeglądarce, żebyś pobrał plik ręcznie.": ["The program tries to read BIOS links from the official ASRock motherboard model page. If the site shows an anti-bot check, the program will open it in your browser so you can download the file manually.", "Das Programm versucht, BIOS-Links von der offiziellen Seite des ASRock-Board-Modells zu lesen. Zeigt die Seite einen Anti-Bot-Schutz, öffnet das Programm sie im Browser, damit du die Datei manuell herunterladen kannst.", "El programa intenta leer los enlaces del BIOS desde la página oficial del modelo de placa ASRock. Si el sitio muestra una protección antibots, el programa lo abrirá en el navegador para que descargues el archivo manualmente.", "Програма намагається прочитати посилання на BIOS з офіційної сторінки моделі плати ASRock. Якщо сайт покаже антиботовий захист, програма відкриє його в браузері, щоб ти завантажив файл вручну."]};
+  var HTML = {"heroTitle": ["Drivers and BIOS.<br><span class=\"g\">Free.</span><br>No scare tactics.", "Treiber und BIOS.<br><span class=\"g\">Kostenlos.</span><br>Ohne Panikmache.", "Controladores y BIOS.<br><span class=\"g\">Gratis.</span><br>Sin alarmismo.", "Драйвери та BIOS.<br><span class=\"g\">Безкоштовно.</span><br>Без залякування."], "heroLead": ["PikDriver updates drivers <b>only from official manufacturer sources</b>, downloads BIOS by laptop or motherboard model and fixes common faults with one click. No PRO version and no false alarms. Installer or portable version.", "PikDriver aktualisiert Treiber <b>nur aus offiziellen Herstellerquellen</b>, lädt BIOS nach Laptop- oder Board-Modell herunter und behebt typische Fehler mit einem Klick. Keine PRO-Version und keine Fehlalarme. Installer- oder portable Version.", "PikDriver actualiza los controladores <b>solo desde fuentes oficiales de los fabricantes</b>, descarga el BIOS por modelo de portátil o placa y repara fallos comunes con un clic. Sin versión PRO y sin falsas alarmas. Versión instalable o portable.", "PikDriver оновлює драйвери <b>лише з офіційних джерел виробників</b>, завантажує BIOS за моделлю ноутбука або плати й ремонтує типові несправності одним кліком. Без версії PRO і без хибних тривог. Інсталятор або portable-версія."], "appNote": ["Scan complete. <b>You choose what to install</b> — before every installation the program makes a driver backup and a restore point.", "Scan abgeschlossen. <b>Du entscheidest, was installiert wird</b> — vor jeder Installation erstellt das Programm eine Treiber-Sicherung und einen Wiederherstellungspunkt.", "Escaneo completado. <b>Tú eliges qué instalar</b>: antes de cada instalación, el programa crea una copia de seguridad de los controladores y un punto de restauración.", "Сканування завершено. <b>Ти обираєш, що встановлювати</b> — перед кожним встановленням програма створює резервну копію драйверів і точку відновлення."], "statBig": ["manufacturer driver packages in the PikDriver database, plus the entire Microsoft Update catalog and 49,000 device names for hardware identification", "Treiberpakete der Hersteller in der PikDriver-Datenbank, dazu der gesamte Microsoft-Update-Katalog und 49.000 Gerätenamen zur Hardware-Erkennung", "paquetes de controladores de fabricantes en la base de datos de PikDriver, además de todo el catálogo de Microsoft Update y 49 000 nombres de dispositivos para identificar el hardware", "пакетів драйверів виробників у базі PikDriver, а також весь каталог Microsoft Update і 49 тис. назв пристроїв для розпізнавання обладнання"], "driversTitle": ["Drivers only from <span class=\"g\">official sources</span>", "Treiber nur aus <span class=\"g\">offiziellen Quellen</span>", "Controladores solo desde <span class=\"g\">fuentes oficiales</span>", "Драйвери лише з <span class=\"g\">офіційних джерел</span>"], "driversIntro": ["No random packages from the internet. PikDriver downloads drivers from Microsoft and hardware manufacturer servers — exactly the ones the manufacturer prepared for your model.", "Keine zufälligen Pakete aus dem Internet. PikDriver lädt Treiber von den Servern von Microsoft und den Hardwareherstellern herunter — genau die, die der Hersteller für dein Modell vorgesehen hat.", "Nada de paquetes aleatorios de internet. PikDriver descarga los controladores de los servidores de Microsoft y de los fabricantes de hardware, exactamente los que el fabricante preparó para tu modelo.", "Жодних випадкових пакетів з інтернету. PikDriver завантажує драйвери із серверів Microsoft і виробників обладнання — саме ті, які виробник підготував для твоєї моделі."], "src1Text": ["Updates matched to your hardware from Windows Update, plus the Microsoft Update Catalog database searched by device ID (HWID) — including devices Windows doesn't recognize.", "Auf deine Hardware abgestimmte Updates aus Windows Update sowie die Datenbank des Microsoft Update Catalog, durchsucht nach Geräte-ID (HWID) — auch für Geräte, die Windows nicht erkennt.", "Actualizaciones adaptadas a tu hardware desde Windows Update, además de la base de datos de Microsoft Update Catalog buscada por ID de dispositivo (HWID), incluidos los dispositivos que Windows no reconoce.", "Оновлення, підібрані до твого обладнання, з Windows Update, а також база Microsoft Update Catalog із пошуком за ідентифікатором пристрою (HWID) — також для пристроїв, яких Windows не розпізнає."], "src2Text": ["Official per-model driver catalogs — the same ones manufacturer tools use. The program downloads and refreshes them itself.", "Offizielle Treiberkataloge pro Modell — dieselben, die auch die Tools der Hersteller nutzen. Das Programm lädt und aktualisiert sie selbst.", "Catálogos oficiales de controladores por modelo, los mismos que usan las herramientas de los fabricantes. El programa los descarga y actualiza por sí mismo.", "Офіційні каталоги драйверів для кожної моделі — ті самі, якими користуються інструменти виробників. Програма сама їх завантажує й оновлює."], "src3Text": ["The latest graphics and chipset drivers directly from NVIDIA, AMD and Intel — with unknown device names identified from the pci.ids and usb.ids databases.", "Die neuesten Grafik- und Chipsatztreiber direkt von NVIDIA, AMD und Intel — mit Namen unbekannter Geräte aus den Datenbanken pci.ids und usb.ids.", "Los controladores gráficos y de chipset más recientes directamente de NVIDIA, AMD e Intel, con nombres de dispositivos desconocidos identificados desde las bases de datos pci.ids y usb.ids.", "Найновіші драйвери графіки та чипсета безпосередньо від NVIDIA, AMD та Intel — з назвами невідомих пристроїв із баз pci.ids і usb.ids."], "biosTitle": ["BIOS for technicians — <span class=\"g\">the competition doesn't have this</span>", "BIOS für Techniker — <span class=\"g\">das hat die Konkurrenz nicht</span>", "BIOS para técnicos: <span class=\"g\">la competencia no tiene esto</span>", "BIOS для сервісних фахівців — <span class=\"g\">цього немає в конкурентів</span>"], "biosIntro": ["Do you repair laptops and computers? Enter the model and PikDriver will find and download the right BIOS file from the manufacturer's official source.", "Reparierst du Laptops und Computer? Gib das Modell ein, und PikDriver findet und lädt die richtige BIOS-Datei aus der offiziellen Quelle des Herstellers herunter.", "¿Reparas portátiles y ordenadores? Introduce el modelo y PikDriver encontrará y descargará el archivo BIOS correcto desde la fuente oficial del fabricante.", "Ремонтуєш ноутбуки й комп'ютери? Введи модель, і PikDriver знайде та завантажить потрібний файл BIOS з офіційного джерела виробника."], "biosCopy": ["After a scan you see <b>your computer's BIOS version</b>, and in the BIOS tab you search by model name or board code — across all catalogs at once or only with a chosen manufacturer.", "Nach dem Scan siehst du <b>die BIOS-Version deines Computers</b>, und im BIOS-Tab suchst du nach Modellname oder Board-Code — in allen Katalogen zugleich oder nur bei einem gewählten Hersteller.", "Tras el escaneo ves <b>la versión del BIOS de tu equipo</b>, y en la pestaña BIOS buscas por nombre de modelo o código de placa, en todos los catálogos a la vez o solo en un fabricante elegido.", "Після сканування ти бачиш <b>версію BIOS свого комп'ютера</b>, а у вкладці BIOS шукаєш за назвою моделі або кодом плати — в усіх каталогах одразу або лише у вибраного виробника."], "biosPoint1": ["<b>8 brands:</b> ASUS, Dell, HP, Lenovo, Acer, MSI, Gigabyte and ASRock.", "<b>8 Marken:</b> ASUS, Dell, HP, Lenovo, Acer, MSI, Gigabyte und ASRock.", "<b>8 marcas:</b> ASUS, Dell, HP, Lenovo, Acer, MSI, Gigabyte y ASRock.", "<b>8 брендів:</b> ASUS, Dell, HP, Lenovo, Acer, MSI, Gigabyte та ASRock."], "biosPoint2": ["<b>Download failed?</b> The program itself will offer to open the official BIOS page for that model — you never end up empty-handed.", "<b>Download fehlgeschlagen?</b> Das Programm bietet selbst an, die offizielle BIOS-Seite für dieses Modell zu öffnen — du stehst nie mit leeren Händen da.", "<b>¿La descarga falló?</b> El propio programa ofrecerá abrir la página oficial del BIOS para ese modelo: nunca te quedarás con las manos vacías.", "<b>Не вдалося завантажити?</b> Програма сама запропонує відкрити офіційну сторінку BIOS для цієї моделі — ти ніколи не залишишся з порожніми руками."], "biosPoint3": ["<b>Flashing is always manual.</b> The program only downloads the file and warns about the risk — you update the BIOS consciously, following the manufacturer's instructions.", "<b>Das Flashen erfolgt immer manuell.</b> Das Programm lädt nur die Datei herunter und warnt vor dem Risiko — du aktualisierst das BIOS bewusst, nach der Anleitung des Herstellers.", "<b>La actualización siempre es manual.</b> El programa solo descarga el archivo y advierte del riesgo: actualizas el BIOS conscientemente, siguiendo las instrucciones del fabricante.", "<b>Прошивання завжди вручну.</b> Програма лише завантажує файл і попереджає про ризик — ти оновлюєш BIOS свідомо, за інструкцією виробника."], "biosFallback": ["<b>The “Manufacturer BIOS page” button</b> is always at hand — it opens the official BIOS page for the chosen brand and model you entered, in case downloading in the program fails.", "<b>Die Schaltfläche „BIOS-Seite des Herstellers“</b> ist immer griffbereit — sie öffnet die offizielle BIOS-Seite für die gewählte Marke und das eingegebene Modell, falls der Download im Programm fehlschlägt.", "<b>El botón «Página BIOS del fabricante»</b> siempre está a mano: abre la página oficial del BIOS para la marca elegida y el modelo introducido, por si la descarga en el programa falla.", "<b>Кнопка «Сторінка BIOS виробника»</b> завжди під рукою — вона відкриває офіційну сторінку BIOS для вибраного бренду й введеної моделі, якщо завантаження в програмі не вдасться."], "repairTitle": ["Repair Center — <span class=\"g\">one click</span>", "Reparaturzentrum — <span class=\"g\">ein Klick</span>", "Centro de reparación: <span class=\"g\">un clic</span>", "Центр ремонту — <span class=\"g\">один клік</span>"], "repairIntro": ["Common faults after Windows updates, fixed honestly: no “847 errors found” counter. You click only what actually doesn't work. Every repair asks for consent and logs the result.", "Typische Fehler nach Windows-Updates, ehrlich behoben: kein Zähler mit „847 gefundenen Fehlern“. Du klickst nur das an, was wirklich nicht funktioniert. Jede Reparatur fragt um Zustimmung und protokolliert das Ergebnis.", "Fallos comunes tras las actualizaciones de Windows, reparados con honestidad: sin contador de «847 errores encontrados». Haces clic solo en lo que realmente no funciona. Cada reparación pide consentimiento y registra el resultado.", "Типові несправності після оновлень Windows, відремонтовані чесно: без лічильника «847 знайдених помилок». Ти клікаєш лише те, що справді не працює. Кожен ремонт питає згоди й записує результат у журнал."], "featuresTitle": ["Safety and <span class=\"g\">full control</span>", "Sicherheit und <span class=\"g\">volle Kontrolle</span>", "Seguridad y <span class=\"g\">control total</span>", "Безпека і <span class=\"g\">повний контроль</span>"], "featuresIntro": ["The program installs nothing by itself. Scheduled scans only report and show a notification — the decision is always yours.", "Das Programm installiert nichts von selbst. Geplante Scans berichten nur und zeigen eine Benachrichtigung — die Entscheidung liegt immer bei dir.", "El programa no instala nada por sí solo. Los escaneos programados solo informan y muestran una notificación: la decisión siempre es tuya.", "Програма нічого не встановлює сама. Заплановані сканування лише звітують і показують сповіщення — рішення завжди за тобою."], "safeText": ["Before anything changes, PikDriver secures the system — and if something goes wrong, you can return to the previous state.", "Bevor sich etwas ändert, sichert PikDriver das System — und wenn etwas schiefgeht, kehrst du zum vorherigen Zustand zurück.", "Antes de que algo cambie, PikDriver protege el sistema, y si algo sale mal, puedes volver al estado anterior.", "Перш ніж щось зміниться, PikDriver захищає систему — а якщо щось піде не так, ти повернешся до попереднього стану."], "safeLi1": ["<b>Automatic driver backup</b> and a restore point before every installation.", "<b>Automatische Treiber-Sicherung</b> und ein Wiederherstellungspunkt vor jeder Installation.", "<b>Copia de seguridad automática de controladores</b> y un punto de restauración antes de cada instalación.", "<b>Автоматична резервна копія драйверів</b> і точка відновлення перед кожним встановленням."], "safeLi2": ["<b>Cleanup of old drivers</b> from the Windows store — the latest version always stays, with a backup and restore point before removal.", "<b>Bereinigung alter Treiber</b> aus dem Windows-Speicher — die neueste Version bleibt immer, mit Sicherung und Wiederherstellungspunkt vor dem Entfernen.", "<b>Limpieza de controladores antiguos</b> del almacén de Windows: la versión más reciente siempre se queda, con copia de seguridad y punto de restauración antes de eliminar.", "<b>Очищення старих драйверів</b> зі сховища Windows — найновіша версія завжди залишається, з резервною копією і точкою відновлення перед видаленням."], "safeLi3": ["<b>Scan history</b> with change comparison and a list of ignored updates.", "<b>Scan-Verlauf</b> mit Änderungsvergleich und einer Liste ignorierter Updates.", "<b>Historial de escaneos</b> con comparación de cambios y una lista de actualizaciones ignoradas.", "<b>Історія сканувань</b> з порівнянням змін і списком проігнорованих оновлень."], "hwText": ["Processor, RAM, motherboard, drives, graphics cards and sensor temperatures in one place. When Windows doesn't provide sensors, the program says plainly <b>“sensors unavailable”</b> — instead of inventing numbers.", "Prozessor, RAM, Mainboard, Laufwerke, Grafikkarten und Sensortemperaturen an einem Ort. Stellt Windows keine Sensoren bereit, schreibt das Programm ehrlich <b>„Sensoren nicht verfügbar“</b> — statt Zahlen zu erfinden.", "Procesador, RAM, placa base, discos, tarjetas gráficas y temperaturas de sensores en un solo lugar. Cuando Windows no ofrece sensores, el programa dice claramente <b>«sensores no disponibles»</b>, en lugar de inventar cifras.", "Процесор, оперативна пам'ять, материнська плата, диски, відеокарти й температури датчиків в одному місці. Коли Windows не надає датчиків, програма прямо пише <b>«датчики недоступні»</b> — замість вигадувати цифри."], "hwidText": ["A yellow triangle in Device Manager? The program identifies the device by its hardware ID, suggests its name and looks for a driver in the Microsoft catalog.", "Gelbes Dreieck im Geräte-Manager? Das Programm erkennt das Gerät an seiner Hardware-ID, schlägt seinen Namen vor und sucht einen Treiber im Microsoft-Katalog.", "¿Un triángulo amarillo en el Administrador de dispositivos? El programa identifica el dispositivo por su ID de hardware, sugiere su nombre y busca un controlador en el catálogo de Microsoft.", "Жовтий трикутник у Диспетчері пристроїв? Програма розпізнає пристрій за апаратним ідентифікатором, підказує його назву й шукає драйвер у каталозі Microsoft."], "repText": ["A full scan report in a single HTML file — for your archive or to send to a repair shop. Interface, descriptions and log in <b>13 languages</b>, light and dark mode.", "Ein vollständiger Scan-Bericht in einer einzigen HTML-Datei — fürs Archiv oder zum Senden an eine Werkstatt. Oberfläche, Beschreibungen und Protokoll in <b>13 Sprachen</b>, heller und dunkler Modus.", "Un informe completo del escaneo en un solo archivo HTML, para tu archivo o para enviarlo a un taller. Interfaz, descripciones y registro en <b>13 idiomas</b>, modo claro y oscuro.", "Повний звіт про сканування в одному HTML-файлі — для архіву або щоб надіслати в сервіс. Інтерфейс, описи й журнал <b>13 мовами</b>, світлий і темний режим."], "honestTitle": ["The PikDriver rule: <span class=\"g\">don't scare, don't rip off</span>", "Die PikDriver-Regel: <span class=\"g\">nicht erschrecken, nicht abzocken</span>", "La regla de PikDriver: <span class=\"g\">no asustar, no estafar</span>", "Правило PikDriver: <span class=\"g\">не залякувати, не наживатися</span>"], "honestSub": ["The program was created because popular “driver updaters” scare users, lock basic features and demand payment. PikDriver does the opposite — and says plainly what it knows and what it doesn't.", "Das Programm entstand, weil beliebte „Treiber-Updater“ erschrecken, Grundfunktionen sperren und Bezahlung verlangen. PikDriver macht das Gegenteil — und sagt ehrlich, was es weiß und was nicht.", "El programa nació porque los populares «actualizadores de controladores» asustan, bloquean funciones básicas y exigen pago. PikDriver hace lo contrario, y dice claramente lo que sabe y lo que no.", "Програма виникла, бо популярні «оновлювачі драйверів» залякують, блокують базові функції й вимагають оплати. PikDriver робить навпаки — і прямо каже, що знає, а чого ні."], "bad1": ["“847 errors found!” — red alarms at every opportunity.", "„847 Fehler gefunden!“ — rote Alarme bei jeder Gelegenheit.", "«¡847 errores encontrados!» — alarmas rojas en cada ocasión.", "«Знайдено 847 помилок!» — червоні тривоги за кожної нагоди."], "bad2": ["Every old driver is a “critical threat”.", "Jeder alte Treiber ist eine „kritische Bedrohung“.", "Cada controlador antiguo es una «amenaza crítica».", "Кожен старий драйвер — «критична загроза»."], "bad3": ["Free download, installation only in the PRO version.", "Kostenloser Download, Installation erst in der PRO-Version.", "Descarga gratis, instalación solo en la versión PRO.", "Завантаження безкоштовне, встановлення лише у версії PRO."], "bad4": ["Extra programs bundled with the installation.", "Zusatzprogramme, die bei der Installation mitkommen.", "Programas adicionales incluidos en la instalación.", "Додаткові програми, приклеєні до встановлення."], "good1": ["An old driver is simply <b>“to check”</b> — no panic.", "Ein alter Treiber ist einfach <b>„zu prüfen“</b> — keine Panik.", "Un controlador antiguo es simplemente <b>«por comprobar»</b>, sin pánico.", "Старий драйвер — це просто <b>«до перевірки»</b>, без паніки."], "good2": ["The program <b>installs nothing by itself</b> — the scan reports, you decide.", "Das Programm <b>installiert nichts von selbst</b> — der Scan berichtet, du entscheidest.", "El programa <b>no instala nada por sí solo</b>: el escaneo informa, tú decides.", "Програма <b>нічого не встановлює сама</b> — сканування звітує, ти вирішуєш."], "good3": ["<b>No PRO version.</b> All features free, no locks.", "<b>Keine PRO-Version.</b> Alle Funktionen kostenlos, ohne Sperren.", "<b>Sin versión PRO.</b> Todas las funciones gratis, sin bloqueos.", "<b>Без версії PRO.</b> Усі функції безкоштовно, без блокувань."], "good4": ["Drivers and BIOS <b>only from manufacturer servers</b>.", "Treiber und BIOS <b>nur von Herstellerservern</b>.", "Controladores y BIOS <b>solo desde servidores de los fabricantes</b>.", "Драйвери та BIOS <b>лише із серверів виробників</b>."], "dlTitle": ["Download <span class=\"g\">PikDriver</span>", "<span class=\"g\">PikDriver</span> herunterladen", "Descargar <span class=\"g\">PikDriver</span>", "Завантажити <span class=\"g\">PikDriver</span>"], "dlIntro": ["Two versions to choose from: installer with a desktop shortcut, or portable with no installation. Works on Windows 10 and 11.", "Zwei Versionen zur Auswahl: Installer mit Desktop-Verknüpfung oder portable ohne Installation. Läuft auf Windows 10 und 11.", "Dos versiones a elegir: instalable con acceso directo en el escritorio o portable sin instalación. Funciona en Windows 10 y 11.", "Дві версії на вибір: інсталятор з ярликом на робочому столі або portable без встановлення. Працює на Windows 10 і 11."], "dlNote": ["The installer creates shortcuts on the desktop and in the Start menu. The portable version works without installation — unzip and run. Downloads from official GitHub releases.", "Der Installer erstellt Verknüpfungen auf dem Desktop und im Startmenü. Die portable Version läuft ohne Installation — entpacken und starten. Downloads aus den offiziellen GitHub-Releases.", "El instalador crea accesos directos en el escritorio y en el menú Inicio. La versión portable funciona sin instalación: descomprime y ejecuta. Descargas desde las versiones oficiales de GitHub.", "Інсталятор створює ярлики на робочому столі та в меню «Пуск». Portable-версія працює без встановлення — розпакуй і запусти. Завантаження з офіційних релізів на GitHub."], "smartText": ["PikDriver <b>is not code-signed yet</b>, so Windows may show the blue SmartScreen window “Windows protected your PC”. This is a standard warning for new programs from outside the Microsoft Store.", "PikDriver ist <b>noch nicht digital signiert</b>, daher kann Windows das blaue SmartScreen-Fenster „Windows hat Ihren PC geschützt“ zeigen. Das ist eine Standardwarnung für neue Programme außerhalb des Microsoft Store.", "PikDriver <b>todavía no está firmado digitalmente</b>, así que Windows puede mostrar la ventana azul de SmartScreen «Windows protegió tu PC». Es una advertencia estándar para programas nuevos fuera de Microsoft Store.", "PikDriver <b>ще не має цифрового підпису</b>, тому Windows може показати синє вікно SmartScreen «Windows захистив ваш комп'ютер». Це стандартне попередження для нових програм поза Microsoft Store."], "smartLi1": ["Click <b>“More info”</b>.", "Klicke auf <b>„Weitere Informationen“</b>.", "Haz clic en <b>«Más información»</b>.", "Натисни <b>«Докладніше»</b>."], "smartLi2": ["Click <b>“Run anyway”</b>.", "Klicke auf <b>„Trotzdem ausführen“</b>.", "Haz clic en <b>«Ejecutar de todas formas»</b>.", "Натисни <b>«Виконати в будь-якому разі»</b>."], "smartLi3": ["The program will start normally — the warning appears only once.", "Das Programm startet normal — die Warnung erscheint nur einmal.", "El programa se iniciará con normalidad: la advertencia aparece solo una vez.", "Програма запуститься нормально — попередження з'являється лише один раз."], "req": ["<b>Requirements:</b> Windows 10 or 11, internet connection for downloading drivers and BIOS. Administrator rights are needed only for driver installation and repairs — the program will ask at the right moment.", "<b>Voraussetzungen:</b> Windows 10 oder 11, Internetverbindung zum Herunterladen von Treibern und BIOS. Administratorrechte werden erst bei Treiberinstallation und Reparaturen gebraucht — das Programm fragt im richtigen Moment danach.", "<b>Requisitos:</b> Windows 10 u 11, conexión a internet para descargar controladores y BIOS. Los permisos de administrador solo se necesitan para instalar controladores y hacer reparaciones: el programa los pedirá en el momento adecuado.", "<b>Вимоги:</b> Windows 10 або 11, підключення до інтернету для завантаження драйверів і BIOS. Права адміністратора потрібні лише під час встановлення драйверів і ремонту — програма попросить їх у потрібний момент."], "supportTitle": ["☕ Support <span class=\"g\">PikDriver</span> and buy me a coffee", "☕ Unterstütze <span class=\"g\">PikDriver</span> und spendier einen Kaffee", "☕ Apoya a <span class=\"g\">PikDriver</span> e invítame a un café", "☕ Підтримай <span class=\"g\">PikDriver</span> і постав каву"], "supportText": ["PikDriver is and will remain free — no PRO, no scare tactics, no ads. If it saved you time, you can buy me a coffee. Donations go toward developing the program.", "PikDriver ist und bleibt kostenlos — keine PRO-Version, keine Panikmache, keine Werbung. Wenn es dir Zeit gespart hat, kannst du einen Kaffee spendieren. Die Spenden fließen in die Weiterentwicklung des Programms.", "PikDriver es y seguirá siendo gratis: sin PRO, sin alarmismo, sin anuncios. Si te ahorró tiempo, puedes invitarme a un café. Las donaciones se destinan al desarrollo del programa.", "PikDriver є і залишиться безкоштовним — без PRO, без залякування, без реклами. Якщо він заощадив тобі час, можеш поставити каву. Внески йдуть на розвиток програми."], "faqTitle": ["Frequently asked <span class=\"g\">questions</span>", "Häufige <span class=\"g\">Fragen</span>", "Preguntas <span class=\"g\">frecuentes</span>", "Часті <span class=\"g\">питання</span>"], "faq1": ["Yes. <b>All features are free and there is no PRO version</b> — drivers, BIOS, Repair Center, scheduling and reports work without any locks or limits.", "Ja. <b>Alle Funktionen sind kostenlos und es gibt keine PRO-Version</b> — Treiber, BIOS, Reparaturzentrum, Zeitplanung und Berichte funktionieren ohne Sperren und Limits.", "Sí. <b>Todas las funciones son gratis y no hay versión PRO</b>: controladores, BIOS, Centro de reparación, programación e informes funcionan sin bloqueos ni límites.", "Так. <b>Усі функції безкоштовні, версії PRO немає</b> — драйвери, BIOS, Центр ремонту, розклад і звіти працюють без жодних блокувань і обмежень."], "faq2": ["Exclusively from official sources: Windows Update, Microsoft Update Catalog, computer manufacturer catalogs (Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic) and NVIDIA, AMD and Intel servers. PikDriver stores no files — <b>it downloads them straight from manufacturer servers</b>.", "Ausschließlich aus offiziellen Quellen: Windows Update, Microsoft Update Catalog, Kataloge der Computerhersteller (Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic) sowie Server von NVIDIA, AMD und Intel. PikDriver speichert keine Dateien — <b>es lädt sie direkt von den Herstellerservern herunter</b>.", "Exclusivamente desde fuentes oficiales: Windows Update, Microsoft Update Catalog, catálogos de fabricantes de equipos (Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic) y servidores de NVIDIA, AMD e Intel. PikDriver no almacena archivos: <b>los descarga directamente de los servidores de los fabricantes</b>.", "Виключно з офіційних джерел: Windows Update, Microsoft Update Catalog, каталоги виробників комп'ютерів (Dell, HP, Lenovo, ASUS, Surface, Acer, Fujitsu, Panasonic) та сервери NVIDIA, AMD і Intel. PikDriver не зберігає жодних файлів — <b>завантажує їх прямо із серверів виробників</b>."], "faq3": ["No. A scan only reports, and scheduling shows a notification. <b>You approve every installation yourself</b>, and before it a driver backup and restore point are created. The program only downloads the BIOS — flashing is done manually, following the manufacturer's instructions, because it's an operation where guessing is not allowed.", "Nein. Ein Scan berichtet nur, und die Zeitplanung zeigt eine Benachrichtigung. <b>Jede Installation bestätigst du selbst</b>, und vorher entstehen eine Treiber-Sicherung und ein Wiederherstellungspunkt. Das BIOS lädt das Programm nur herunter — das Flashen erfolgt manuell, nach der Anleitung des Herstellers, denn dabei darf man nicht raten.", "No. Un escaneo solo informa, y la programación muestra una notificación. <b>Apruebas cada instalación tú mismo</b>, y antes se crea una copia de seguridad de los controladores y un punto de restauración. El programa solo descarga el BIOS: la actualización se hace manualmente, siguiendo las instrucciones del fabricante, porque es una operación en la que no se puede adivinar.", "Ні. Сканування лише звітує, а розклад показує сповіщення. <b>Кожне встановлення ти затверджуєш сам</b>, а перед ним створюються резервна копія драйверів і точка відновлення. BIOS програма лише завантажує — прошивання виконується вручну, за інструкцією виробника, бо це операція, де не можна вгадувати."], "faq4": ["The program will offer to open the <b>manufacturer's official BIOS page</b> for the model you entered — the “Manufacturer BIOS page” button is also always available in the BIOS tab. From there you can download the file manually.", "Das Programm bietet an, die <b>offizielle BIOS-Seite des Herstellers</b> für das eingegebene Modell zu öffnen — die Schaltfläche „BIOS-Seite des Herstellers“ ist auch immer im BIOS-Tab verfügbar. Von dort lädst du die Datei manuell herunter.", "El programa ofrecerá abrir la <b>página oficial del BIOS del fabricante</b> para el modelo introducido: el botón «Página BIOS del fabricante» también está siempre disponible en la pestaña BIOS. Desde allí podrás descargar el archivo manualmente.", "Програма запропонує відкрити <b>офіційну сторінку BIOS виробника</b> для введеної моделі — кнопка «Сторінка BIOS виробника» також завжди доступна у вкладці BIOS. Звідти ти завантажиш файл вручну."], "faq5": ["Because the program has no code signature yet — that's normal for new apps from outside the Microsoft Store. Click <b>“More info” → “Run anyway”</b>; the warning appears only on first launch.", "Weil das Programm noch keine digitale Signatur hat — das ist normal für neue Apps außerhalb des Microsoft Store. Klicke auf <b>„Weitere Informationen“ → „Trotzdem ausführen“</b>; die Warnung erscheint nur beim ersten Start.", "Porque el programa aún no tiene firma digital: es normal en aplicaciones nuevas fuera de Microsoft Store. Haz clic en <b>«Más información» → «Ejecutar de todas formas»</b>; la advertencia aparece solo en el primer inicio.", "Бо програма ще не має цифрового підпису — це нормально для нових застосунків поза Microsoft Store. Натисни <b>«Докладніше» → «Виконати в будь-якому разі»</b>; попередження з'являється лише під час першого запуску."]};
+  var HTMLSTR = {"Program <b>restartuje usługi audio Windows</b> — to najczęstsza przyczyna znikającego dźwięku po aktualizacji. Bez reinstalacji sterowników i bez grzebania w rejestrze.": ["The program <b>restarts the Windows audio services</b> — the most common cause of disappearing sound after an update. No driver reinstallation and no registry tinkering.", "Das Programm <b>startet die Windows-Audiodienste neu</b> — die häufigste Ursache für verschwindenden Ton nach einem Update. Ohne Treiber-Neuinstallation und ohne Eingriffe in die Registry.", "El programa <b>reinicia los servicios de audio de Windows</b>, la causa más común de la desaparición del sonido tras una actualización. Sin reinstalar controladores ni tocar el registro.", "Програма <b>перезапускає аудіослужби Windows</b> — найчастішу причину зникнення звуку після оновлення. Без перевстановлення драйверів і без втручання в реєстр."], "Program <b>ponownie skanuje urządzenia USB</b>, gdy pendrive, mysz albo klawiatura przestały być wykrywane. Często wystarczy, by Windows zauważył sprzęt od nowa.": ["The program <b>rescans USB devices</b> when a USB drive, mouse or keyboard stops being detected. Often that's enough for Windows to notice the hardware again.", "Das Programm <b>scannt USB-Geräte erneut</b>, wenn USB-Stick, Maus oder Tastatur nicht mehr erkannt werden. Oft reicht das, damit Windows die Hardware wieder bemerkt.", "El programa <b>vuelve a escanear los dispositivos USB</b> cuando una memoria USB, un ratón o un teclado dejan de detectarse. A menudo basta para que Windows vuelva a reconocer el hardware.", "Програма <b>повторно сканує USB-пристрої</b>, коли флешка, миша або клавіатура перестали визначатися. Часто цього достатньо, щоб Windows знову помітив обладнання."], "<b>Reset Winsock, TCP/IP i DNS</b> oraz odnowienie adresu IP — klasyczna naprawa sytuacji „połączony, ale bez internetu”. Po naprawie może być potrzebny restart komputera.": ["<b>Winsock, TCP/IP and DNS reset</b> plus IP address renewal — the classic fix for “connected, but no internet”. A computer restart may be needed afterwards.", "<b>Zurücksetzen von Winsock, TCP/IP und DNS</b> sowie Erneuerung der IP-Adresse — die klassische Reparatur für „verbunden, aber kein Internet“. Danach kann ein Neustart des Computers nötig sein.", "<b>Restablecimiento de Winsock, TCP/IP y DNS</b> y renovación de la dirección IP: la reparación clásica para «conectado, pero sin internet». Después puede ser necesario reiniciar el equipo.", "<b>Скидання Winsock, TCP/IP і DNS</b> та оновлення IP-адреси — класичний ремонт ситуації «підключено, але без інтернету». Після ремонту може знадобитися перезавантаження комп'ютера."], "Program <b>czyści bufor wydruku i restartuje usługę drukowania</b>, gdy dokumenty stoją w kolejce i nie chcą się drukować ani usunąć.": ["The program <b>clears the print spooler and restarts the print service</b> when documents are stuck in the queue and won't print or delete.", "Das Programm <b>leert die Druckwarteschlange und startet den Druckdienst neu</b>, wenn Dokumente in der Warteschlange hängen und sich weder drucken noch löschen lassen.", "El programa <b>limpia la cola de impresión y reinicia el servicio de impresión</b> cuando los documentos están atascados en la cola y no se imprimen ni se eliminan.", "Програма <b>очищає буфер друку й перезапускає службу друку</b>, коли документи зависли в черзі й не друкуються та не видаляються."], "<b>Restart usług aktualizacji i czyszczenie ich pamięci podręcznej</b>, gdy Windows Update stoi w miejscu albo w kółko pokazuje ten sam błąd.": ["<b>Restart of update services and clearing their cache</b> when Windows Update is stuck or keeps showing the same error.", "<b>Neustart der Update-Dienste und Leeren ihres Caches</b>, wenn Windows Update festhängt oder immer wieder denselben Fehler zeigt.", "<b>Reinicio de los servicios de actualización y limpieza de su caché</b> cuando Windows Update está atascado o muestra el mismo error una y otra vez.", "<b>Перезапуск служб оновлення й очищення їхнього кешу</b>, коли Windows Update завис або постійно показує ту саму помилку."], "Program usuwa <b>pliki tymczasowe</b> i pokazuje, ile megabajtów miejsca odzyskał. Bez „czyszczenia rejestru” — tego, co łatwo zepsuć, program nie rusza.": ["The program deletes <b>temporary files</b> and shows how many megabytes it recovered. No “registry cleaning” — the program doesn't touch things that are easy to break.", "Das Programm löscht <b>temporäre Dateien</b> und zeigt, wie viele Megabyte es zurückgewonnen hat. Keine „Registry-Reinigung“ — was leicht kaputtgeht, fasst das Programm nicht an.", "El programa elimina <b>archivos temporales</b> y muestra cuántos megabytes recuperó. Sin «limpieza del registro»: el programa no toca lo que es fácil de romper.", "Програма видаляє <b>тимчасові файли</b> й показує, скільки мегабайтів місця повернула. Без «очищення реєстру» — того, що легко зіпсувати, програма не чіпає."]};
+  var ARIA = {"PikDriver — początek strony": ["PikDriver — top of page", "PikDriver — Seitenanfang", "PikDriver — inicio de la página", "PikDriver — початок сторінки"], "Sekcje strony": ["Page sections", "Seitenbereiche", "Secciones de la página", "Розділи сторінки"], "Podgląd okna programu PikDriver": ["Preview of the PikDriver program window", "Vorschau des PikDriver-Programmfensters", "Vista previa de la ventana del programa PikDriver", "Попередній перегляд вікна програми PikDriver"], "Zakładki programu (podgląd)": ["Program tabs (preview)", "Programmregisterkarten (Vorschau)", "Pestañas del programa (vista previa)", "Вкладки програми (попередній перегляд)"], "Wybór marki": ["Brand selection", "Markenauswahl", "Selección de marca", "Вибір бренду"]};
+  var META = {"title": ["PikDriver — Drivers and BIOS. Free. No scare tactics.", "PikDriver — Treiber und BIOS. Kostenlos. Ohne Panikmache.", "PikDriver — Controladores y BIOS. Gratis. Sin alarmismo.", "PikDriver — Драйвери та BIOS. Безкоштовно. Без залякування."], "description": ["PikDriver v3.1.5 — a free Windows 10/11 program for updating drivers from official sources, downloading BIOS by model and fixing common faults. No installation needed, no PRO version.", "PikDriver v3.1.5 — kostenloses Programm für Windows 10/11 zum Aktualisieren von Treibern aus offiziellen Quellen, Herunterladen von BIOS nach Modell und Beheben typischer Fehler. Ohne Installation, ohne PRO-Version.", "PikDriver v3.1.5: programa gratuito para Windows 10/11 para actualizar controladores desde fuentes oficiales, descargar el BIOS por modelo y reparar fallos comunes. Sin instalación, sin versión PRO.", "PikDriver v3.1.5 — безкоштовна програма для Windows 10/11 для оновлення драйверів з офіційних джерел, завантаження BIOS за моделлю та ремонту типових несправностей. Без встановлення, без версії PRO."]};
+  var current = "pl";
+
+  function idx(lang){ return LANGS.indexOf(lang) - 1; }
+  function lookup(dict, key, lang){
+    if (lang === "pl" || !dict[key]) return null;
+    return dict[key][idx(lang)] || null;
+  }
+  window.PD_TR = function(pl){ return lookup(TEXT, pl, current) || pl; };
+  window.PD_TR_HTML = function(pl){ return lookup(HTMLSTR, pl, current) || pl; };
+
+  /* przechwycenie oryginalnych tresci */
+  var textNodes = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(node){
+      var p = node.parentElement;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      if (p.closest("script,style,[data-i18n-html],.lang-switch")) return NodeFilter.FILTER_REJECT;
+      if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var n;
+  while ((n = walker.nextNode())){
+    var m = n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    textNodes.push({node:n, pre:m[1], orig:m[2], post:m[3]});
+  }
+  var htmlEls = [];
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    htmlEls.push({el:el, key:el.getAttribute("data-i18n-html"), orig:el.innerHTML});
+  });
+  var ariaEls = [];
+  document.querySelectorAll("[aria-label]").forEach(function(el){
+    ariaEls.push({el:el, orig:el.getAttribute("aria-label")});
+  });
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var origTitle = document.title;
+  var origDesc = metaDesc ? metaDesc.getAttribute("content") : "";
+
+  var btn = document.getElementById("langBtn");
+  var menu = document.getElementById("langMenu");
+  var flagBox = document.getElementById("langFlag");
+  var codeBox = document.getElementById("langCode");
+
+  function apply(lang){
+    if (LANGS.indexOf(lang) === -1) lang = "pl";
+    current = lang;
+    document.documentElement.lang = lang;
+    document.title = lookup(META, "title", lang) || origTitle;
+    if (metaDesc) metaDesc.setAttribute("content", lookup(META, "description", lang) || origDesc);
+    textNodes.forEach(function(t){
+      t.node.nodeValue = t.pre + (lookup(TEXT, t.orig, lang) || t.orig) + t.post;
+    });
+    htmlEls.forEach(function(h){
+      h.el.innerHTML = lookup(HTML, h.key, lang) || h.orig;
+    });
+    ariaEls.forEach(function(a){
+      a.el.setAttribute("aria-label", lookup(ARIA, a.orig, lang) || a.orig);
+    });
+    menu.querySelectorAll(".lang-opt").forEach(function(opt){
+      var on = opt.getAttribute("data-lang") === lang;
+      opt.setAttribute("aria-checked", on ? "true" : "false");
+      if (on) flagBox.innerHTML = opt.querySelector("svg").outerHTML;
+    });
+    codeBox.textContent = lang.toUpperCase();
+    try { localStorage.setItem("pikdriver-lang", lang); } catch(e){}
+    if (window.PD_RERENDER) window.PD_RERENDER();
+  }
+
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = menu.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", function(e){
+    var opt = e.target.closest(".lang-opt");
+    if (!opt) return;
+    apply(opt.getAttribute("data-lang"));
+    menu.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest(".lang-switch")){
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* jezyk startowy: zapisany wybor > jezyk przegladarki > polski */
+  var start = null;
+  try { start = localStorage.getItem("pikdriver-lang"); } catch(e){}
+  if (!start || LANGS.indexOf(start) === -1){
+    start = "pl";
+    var prefs = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < prefs.length; i++){
+      var code = String(prefs[i]).toLowerCase().split("-")[0];
+      if (LANGS.indexOf(code) !== -1){ start = code; break; }
+    }
+  }
+  window.PD_APPLY_LANG = apply;
+  window.PD_START_LANG = start;
+})();
+</script>
+<script>
+(function(){
+  "use strict";
 
   /* --- podgląd programu: zakładki --- */
   var tabs = document.querySelectorAll(".app-side button");
@@ -804,7 +970,7 @@
     btn.addEventListener("click", function(){
       tabs.forEach(function(b){ b.classList.remove("on"); });
       btn.classList.add("on");
-      appTitle.textContent = btn.getAttribute("data-tab");
+      appTitle.textContent = PD_TR(btn.getAttribute("data-tab"));
     });
   });
 
@@ -821,28 +987,30 @@
     "Rozpoznaję nieznane urządzenia po HWID…"
   ];
   var scanning = false;
+  var scanDone = false;
   scanBtn.addEventListener("click", function(){
     if (scanning) return;
     scanning = true;
     scanBtn.disabled = true;
-    scanBtn.textContent = "Skanuję…";
+    scanBtn.textContent = PD_TR("Skanuję…");
     appNote.classList.remove("show");
     devs.forEach(function(d){ d.classList.remove("shown"); });
     var i = 0;
     function next(){
       if (i < steps.length){
-        scanStatus.textContent = steps[i];
+        scanStatus.textContent = PD_TR(steps[i]);
         scanBar.style.width = Math.round(((i + 1) / (steps.length + 1)) * 100) + "%";
         if (devs[i]) devs[i].classList.add("shown");
         i++;
         setTimeout(next, 620);
       } else {
         scanBar.style.width = "100%";
-        scanStatus.textContent = "Gotowe: 2 aktualizacje, 1 sterownik do sprawdzenia, reszta aktualna.";
+        scanStatus.textContent = PD_TR("Gotowe: 2 aktualizacje, 1 sterownik do sprawdzenia, reszta aktualna.");
         devs.forEach(function(d){ d.classList.add("shown"); });
         appNote.classList.add("show");
         scanBtn.disabled = false;
-        scanBtn.textContent = "Skanuj ponownie";
+        scanBtn.textContent = PD_TR("Skanuj ponownie");
+        scanDone = true;
         scanning = false;
       }
     }
@@ -878,10 +1046,10 @@
       btn.classList.add("on");
       var d = biosData[btn.getAttribute("data-brand")];
       if (!d) return;
-      biosStatus.textContent = d.status;
+      biosStatus.textContent = PD_TR(d.status);
       biosStatus.className = "st " + (d.ok ? "st-ok" : "st-mid");
-      biosTitle.textContent = d.title;
-      biosDesc.textContent = d.desc;
+      biosTitle.textContent = PD_TR(d.title);
+      biosDesc.textContent = PD_TR(d.desc);
     });
   });
 
@@ -910,15 +1078,31 @@
       tile.classList.add("on");
       var d = repairData[tile.getAttribute("data-repair")];
       if (!d) return;
-      repairTitle.textContent = d.title;
-      repairDesc.innerHTML = d.desc;
+      repairTitle.textContent = PD_TR(d.title);
+      repairDesc.innerHTML = PD_TR_HTML(d.desc);
       var ic = tile.querySelector(".ic svg");
       if (ic) repairIcon.innerHTML = ic.outerHTML;
     });
   });
 
+  /* --- ponowne wyrenderowanie dynamicznych tresci po zmianie jezyka --- */
+  window.PD_RERENDER = function(){
+    var onTab = document.querySelector(".app-side button.on");
+    if (onTab) appTitle.textContent = PD_TR(onTab.getAttribute("data-tab"));
+    var onBrand = document.querySelector("#brandGrid button.on");
+    if (onBrand) onBrand.click();
+    var onTile = document.querySelector("#repairGrid .repair-tile.on");
+    if (onTile) onTile.click();
+    if (!scanning){
+      scanBtn.textContent = PD_TR(scanDone ? "Skanuj ponownie" : "Skanuj");
+      scanStatus.textContent = PD_TR(scanDone
+        ? "Gotowe: 2 aktualizacje, 1 sterownik do sprawdzenia, reszta aktualna."
+        : "Gotowy do skanowania. Nic nie zostanie zainstalowane bez Twojej zgody.");
+    }
+  };
 })();
 </script>
+<script>PD_APPLY_LANG(PD_START_LANG);</script>
 <script data-goatcounter="https://pikdriver.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
