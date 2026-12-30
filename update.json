@@ -1,1 +1,1 @@
-{"version": "3.2.0", "url": "https://pikdriver.github.io", "notes": "Nowy wygląd instalatora i dezinstalatora w stylu strony i programu oraz naprawiona opcja „Pobierz informacje o sprzęcie” w zakładce Sprzęt."}
+{"version": "3.2.2", "url": "https://pikdriver.github.io", "notes": "Nowy tryb offline: eksport sterowników sieciowych (albo wszystkich) na pendrive i instalacja z folderu na komputerze bez internetu, np. po reinstalacji Windows. Przed importem program tworzy punkt przywracania systemu (opcja w ustawieniach, domyślnie włączona)."}
